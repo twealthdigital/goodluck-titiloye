@@ -7,7 +7,7 @@ const downloadIcon = (
   </svg>
 );
 
-export default function CvButton({ className = "", ...rest }) {
+export default function CvButton({ className = "", label = site.cv.label, ...rest }) {
   return (
     <Button
       className={`cv ${className}`.trim()}
@@ -18,7 +18,7 @@ export default function CvButton({ className = "", ...rest }) {
       {...rest}
     >
       {downloadIcon}
-      {site.cv.label}
+      {label}
     </Button>
   );
 }

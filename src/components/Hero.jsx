@@ -1,0 +1,40 @@
+import { site } from "../data/site.js";
+import Button from "./Button.jsx";
+import CvButton from "./CvButton.jsx";
+
+export default function Hero() {
+  const { role, intro, photo, building, action, socials } = site.hero;
+  return (
+    <section id="top" className="hero" aria-labelledby="hero-name">
+      <div className="hero__title">
+        <h1 id="hero-name">{site.name}</h1>
+        <p>{role}</p>
+      </div>
+
+      <div className="hero__media">
+        <img src={photo} alt={`Portrait of ${site.name}`} width="1280" height="1229" />
+        <div className="hero__glass">
+          <span>{building.label}</span>
+          <strong>{building.name}</strong>
+          <p>{building.text}</p>
+        </div>
+      </div>
+
+      <div className="hero__about">
+        <p>{intro}</p>
+        <ul>
+          {socials.map((s) => (
+            <li key={s.label}>
+              <a href={s.href} {...(s.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}>{s.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="hero__actions">
+        <CvButton label="Download CV" />
+        <Button href={action.href} icon={false}>{action.label}</Button>
+      </div>
+    </section>
+  );
+}
