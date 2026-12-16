@@ -290,3 +290,9 @@ button { font: inherit; color: inherit; }
 @media (min-width: 900px) {
   .hero__socials { grid-area: auto; position: absolute; right: clamp(24px, 4vw, 80px); top: calc(50% + 40px); transform: translateY(-50%); flex-direction: column; flex-wrap: nowrap; gap: 16px; }
 }
+
+/* thick outline and icons; solid black with an orange icon on hover */
+.hero__socials a { border-width: 3px; font-size: 1.45rem; }
+.hero__socials svg { stroke: currentColor; stroke-width: 2.5%; }
+.hero__socials svg[fill="none"] { stroke-width: 2.8; }
+.hero__socials a:hover, .hero__socials a:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--orange); }
