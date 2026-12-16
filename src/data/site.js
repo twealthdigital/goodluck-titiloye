@@ -13,11 +13,12 @@ export const site = {
     action: { label: "View ventures", href: "#ventures" },
     // Contact links, taken from his resume.
     socials: [
-      { label: "X", href: "https://x.com/iam_smith02" },
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/oluwaferanmi-david-55654b37b" },
-      { label: "Telegram", href: "https://t.me/iam_smith02" },
-      { label: "Email", href: "mailto:smithofweb3@gmail.com" },
-      { label: "0915 993 4185", href: "tel:+2349159934185" },
+      { icon: "x", label: "X", href: "https://x.com/iam_smith02" },
+      { icon: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/oluwaferanmi-david-55654b37b" },
+      { icon: "telegram", label: "Telegram", href: "https://t.me/iam_smith02" },
+      { icon: "email", label: "Email", href: "mailto:smithofweb3@gmail.com" },
+      { icon: "phone", label: "Call 0915 993 4185", href: "tel:+2349159934185" },
+      { icon: "whatsapp", label: "WhatsApp 0915 993 4185", href: "https://wa.me/2349159934185" },
     ],
   },
   nav: [

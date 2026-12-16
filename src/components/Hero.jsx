@@ -1,6 +1,10 @@
+import { FaLinkedinIn, FaTelegram, FaWhatsapp, FaXTwitter } from "react-icons/fa6";
+import { FiMail, FiPhone } from "react-icons/fi";
 import { site } from "../data/site.js";
 import Button from "./Button.jsx";
 import CvButton from "./CvButton.jsx";
+
+const icons = { x: FaXTwitter, linkedin: FaLinkedinIn, telegram: FaTelegram, email: FiMail, phone: FiPhone, whatsapp: FaWhatsapp };
 
 export default function Hero() {
   const { alias, role, intro, photo, building, action, socials } = site.hero;
