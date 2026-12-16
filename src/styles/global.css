@@ -266,8 +266,8 @@ button { font: inherit; color: inherit; }
   }
   .hero__title, .hero__about, .hero__actions, .hero__socials { padding-right: var(--gutter); }
   .hero__about { margin-top: 36px; max-width: 52ch; }
-  .hero__actions { margin-top: 36px; gap: 24px 72px; }
-  .hero__socials { justify-self: start; margin: 0 0 40px 160px; }
+  .hero__actions { margin-top: 36px; gap: 14px; }
+  .hero__socials { justify-self: start; margin: 0 0 40px 100px; }
   .hero__media { align-self: stretch; min-height: 0; }
   .hero__media img { position: absolute; bottom: 0; left: 0; height: 100%; object-fit: contain; object-position: left bottom; }
   .hero__glass { right: -88px; bottom: 10px; }
@@ -278,3 +278,8 @@ button { font: inherit; color: inherit; }
 
 .hero h1 span, .hero__glass strong { color: var(--orange); }
 .hero__accent { color: var(--orange); font-weight: 700; white-space: nowrap; }
+
+/* rounded bottom-right corner, with the About colour showing behind it */
+.hero { position: relative; z-index: 1; background: var(--bg); border-bottom-right-radius: clamp(40px, 6vw, 96px); }
+#about { margin-top: -96px; padding-top: 96px; }
+.hero__actions .btn:not(.cv) { background: var(--bg); }
