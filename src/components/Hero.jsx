@@ -30,6 +30,9 @@ export default function Hero() {
           <span>{building.label}</span>
           <strong>{building.name}</strong>
           <p>{building.text}</p>
+          <a className="hero__view" href={building.href} target="_blank" rel="noreferrer" aria-label={`${building.cta} ${building.name}`}>
+            {building.cta}
+          </a>
         </div>
       </div>
 

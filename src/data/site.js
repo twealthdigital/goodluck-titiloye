@@ -9,7 +9,7 @@ export const site = {
     role: "Web3 entrepreneur, founder and growth operator",
     intro: "I build Web3 ventures and grow them through business development, partnerships and go-to-market strategy.",
     photo: "/images/portrait.webp",
-    building: { label: "Currently building", name: "Orboltlabs", text: "An AI execution layer for Solana, powered by our own agentic AI." },
+    building: { label: "Currently building", name: "Orboltlabs", text: "An AI execution layer for Solana, powered by our own agentic AI.", cta: "View", href: "https://orboltlabs.vercel.app/" },
     action: { label: "View ventures", href: "#ventures" },
     // Figures from his resume.
     stats: [

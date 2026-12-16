@@ -278,6 +278,12 @@ button { font: inherit; color: inherit; }
 .hero__glass span { display: block; font-size: 0.85rem; }
 .hero__glass strong { display: block; margin: 2px 0 6px; font-size: 1.6rem; letter-spacing: -0.03em; }
 .hero__glass p { margin: 0; font-size: 0.92rem; line-height: 1.45; }
+.hero__view {
+  display: inline-flex; align-items: center; min-height: 40px; margin-top: 14px; padding: 8px 22px;
+  border-radius: 999px; background: #fff; color: #000; font-size: 0.88rem; font-weight: 700;
+  transition: background-color 0.2s, color 0.2s;
+}
+.hero__view:hover, .hero__view:focus-visible { background: var(--orange); color: #fff; }
 .hero__about { grid-area: about; max-width: 44ch; }
 .hero__about p { margin: 0; font-size: 1.15rem; line-height: 1.6; }
 .hero__actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: 12px; }
@@ -415,8 +421,8 @@ button { font: inherit; color: inherit; }
 
 /* Phones and tablets: the glass card hangs below the portrait, and the two hero buttons stay on one row */
 @media (max-width: 899px) {
-  .hero__media { margin-bottom: 88px; }
-  .hero__glass { left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); width: auto; bottom: -88px; }
+  .hero__media { margin-bottom: 142px; }
+  .hero__glass { left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); width: auto; bottom: -142px; }
   .hero__actions { flex-wrap: nowrap; justify-self: stretch; max-width: 440px; gap: 10px; }
   .hero__actions .btn { flex: 1 1 0; min-width: 0; padding-inline: 8px; white-space: nowrap; font-size: clamp(0.78rem, 3.8vw, 0.9rem); }
 }
