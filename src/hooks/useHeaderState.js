@@ -35,9 +35,28 @@ export function useActiveSection(ids) {
   return active;
 }
 
+/** Reads "rgb(a)" computed colours; returns { a, lum } or null. */
+function parseColor(c) {
+  const m = c.match(/rgba?\(([^)]+)\)/);
+  if (!m) return null;
+  const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+  return { a, lum: (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 };
+}
+
+/** True if the first solid background found under this point is dark. */
+function darkUnder(x, y) {
+  for (const el of document.elementsFromPoint(x, y)) {
+    if (el.closest(".header, .scrim")) continue;
+    const c = parseColor(getComputedStyle(el).backgroundColor);
+    if (c && c.a > 0.5) return c.lum < 0.45;
+  }
+  return false;
+}
+
 /**
- * True while the element (e.g. the logo) sits over a dark section.
- * Dark sections are #about or anything marked data-surface="dark".
+ * True while the element (e.g. the logo) sits over a dark background:
+ * the #about section, anything marked data-surface="dark", or any element
+ * (a black button, a dark card) whose solid background is dark.
  */
 export function useOverDark(ref, selector = "#about, [data-surface='dark']") {
   const [onDark, setOnDark] = useState(false);
@@ -50,10 +69,14 @@ export function useOverDark(ref, selector = "#about, [data-surface='dark']") {
       if (!el) return;
       const r = el.getBoundingClientRect();
       const y = r.top + r.height / 2;
-      const dark = [...document.querySelectorAll(selector)].some((s) => {
+      const inDarkSection = [...document.querySelectorAll(selector)].some((s) => {
         const b = s.getBoundingClientRect();
         return y >= b.top && y <= b.bottom;
       });
+      // a few points across the element, so a dark button under part of it still counts
+      const dark =
+        inDarkSection ||
+        [0.2, 0.5, 0.8].some((f) => darkUnder(r.left + r.width * f, y));
       setOnDark(dark);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
