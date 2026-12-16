@@ -2,14 +2,18 @@ import { site } from "../data/site.js";
 import Button from "./Button.jsx";
 
 export default function Footer() {
-  const { heading, accent, text, button } = site.footer;
+  const { heading, accent, text, buttons } = site.footer;
   return (
     <footer id="contact" className="footer" data-surface="dark">
       <div className="footer__inner">
         <div className="footer__top">
           <h2>{heading} <span>{accent}</span></h2>
           <p>{text}</p>
-          <Button href={button.href}>{button.label}</Button>
+          <div className="footer__buttons">
+            {buttons.map((b) => (
+              <Button key={b.href} href={b.href} target="_blank" rel="noreferrer">{b.label}</Button>
+            ))}
+          </div>
         </div>
         <div className="footer__cols">
           <nav aria-label="Footer">

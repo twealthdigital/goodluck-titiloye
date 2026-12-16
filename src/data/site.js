@@ -178,7 +178,11 @@ export const site = {
     heading: "Got something in Web3?",
     accent: "Let’s build it.",
     text: "Partnerships, growth, go-to-market or a venture you want to talk through. My inbox is open.",
-    button: { label: "Message me on Telegram", href: "https://t.me/tgoluwaferanmi" },
+    buttons: [
+      { label: "Message me on Telegram", href: "https://t.me/tgoluwaferanmi" },
+      { label: "Message me on X", href: "https://x.com/tgoluwaferanmi" },
+      { label: "Message me on WhatsApp", href: "https://wa.me/2349159934185" },
+    ],
   },
   writing: {
     heading: "Posts for the community.",
