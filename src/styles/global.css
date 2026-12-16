@@ -444,3 +444,44 @@ button { font: inherit; color: inherit; }
   }
   .hero__socials a:hover, .hero__socials a:focus-visible { color: var(--orange); }
 }
+
+/* ---------- Experience ---------- */
+/* About's bottom-left corner is rounded, with the light Experience colour showing behind it */
+#about { position: relative; z-index: 1; border-bottom-left-radius: clamp(40px, 6vw, 96px); }
+.experience { margin-top: -96px; padding-top: 96px; background: var(--bg); }
+.experience__inner { max-width: var(--maxw); margin-inline: auto; padding: clamp(64px, 9vw, 128px) var(--gutter); }
+.experience__head { display: grid; gap: 24px; margin-bottom: clamp(40px, 6vw, 80px); }
+.experience h2 { margin: 0; font-size: clamp(2.7rem, 7.5vw, 6.5rem); line-height: 0.98; letter-spacing: -0.05em; font-weight: 800; }
+.experience h2 span { display: block; color: var(--orange); }
+.experience__head p { margin: 0; max-width: 46ch; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.5; }
+
+.roles { border-top: 2px solid var(--ink); }
+.role { display: grid; gap: 24px; padding: 36px 0 44px; border-bottom: 1px solid rgba(0, 0, 0, 0.2); }
+.role__meta h3 { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.02; letter-spacing: -0.045em; font-weight: 800; }
+.role__title { margin: 8px 0 0; font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; }
+.role__period { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font-size: 0.95rem; color: rgba(0, 0, 0, 0.62); }
+.role__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); flex: none; }
+.role__summary { margin: 0; max-width: 52ch; font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.45; letter-spacing: -0.01em; }
+.role__points { display: grid; gap: 12px; margin: 22px 0 0; max-width: 62ch; }
+.role__points li { position: relative; padding-left: 22px; line-height: 1.55; }
+.role__points li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+
+.role__images { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 30px; }
+.slot { margin: 0; }
+.slot__frame { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 22px; object-fit: cover; }
+.slot__frame--empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  color: rgba(0, 0, 0, 0.5); font-size: 0.9rem; font-weight: 500;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1.5px dashed rgba(0, 0, 0, 0.35);
+}
+.slot figcaption { margin-top: 10px; font-size: 0.95rem; font-weight: 600; }
+
+@media (min-width: 560px) {
+  .role__images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .experience__head { grid-template-columns: minmax(0, 1fr); }
+  .role { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); column-gap: 64px; padding: 48px 0 56px; }
+  .role__meta { position: sticky; top: 110px; align-self: start; }
+}

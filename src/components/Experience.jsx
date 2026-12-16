@@ -1,0 +1,56 @@
+import { site } from "../data/site.js";
+
+function ImageSlot({ image, company }) {
+  return (
+    <figure className="slot">
+      {image.src ? (
+        <img className="slot__frame" src={image.src} alt={`${company}: ${image.label}`} loading="lazy" />
+      ) : (
+        <div className="slot__frame slot__frame--empty">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <circle cx="9" cy="10" r="1.6" />
+            <path d="m21 16-5-5-9 9" />
+          </svg>
+          <span>Image goes here</span>
+        </div>
+      )}
+      <figcaption>{image.label}</figcaption>
+    </figure>
+  );
+}
+
+export default function Experience() {
+  const { heading, accent, text, roles } = site.experience;
+  return (
+    <section id="experience" className="experience" aria-labelledby="experience-heading">
+      <div className="experience__inner">
+        <header className="experience__head">
+          <h2 id="experience-heading">{heading} <span>{accent}</span></h2>
+          <p>{text}</p>
+        </header>
+
+        <ol className="roles">
+          {roles.map((r) => (
+            <li key={r.id} className="role" aria-labelledby={`${r.id}-name`}>
+              <div className="role__meta">
+                <h3 id={`${r.id}-name`}>{r.company}</h3>
+                <p className="role__title">{r.role}</p>
+                <p className="role__period"><span className="role__dot" aria-hidden="true" />{r.period} · Remote</p>
+              </div>
+              <div className="role__body">
+                <p className="role__summary">{r.summary}</p>
+                <ul className="role__points">
+                  {r.points.map((p) => <li key={p}>{p}</li>)}
+                </ul>
+                <div className="role__images">
+                  {r.images.map((img) => <ImageSlot key={img.label} image={img} company={r.company} />)}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}

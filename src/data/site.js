@@ -38,6 +38,110 @@ export const site = {
       { title: "Go-to-market", text: "Growth campaigns, outreach and KOL collaborations that bring in users." },
     ],
   },
+  experience: {
+    heading: "Where I’ve been working.",
+    accent: "Six Web3 teams since 2025.",
+    text: "Business development, outreach and ambassador roles, all remote and all current. Each one is about getting a project in front of the right people and keeping them engaged.",
+    // Taken from his resume. Image slots: set `src` (e.g. "/images/experience/pard-wallet-1.webp") to replace a placeholder.
+    roles: [
+      {
+        id: "pard-wallet",
+        company: "Pard Wallet",
+        role: "Business Development",
+        period: "July 2025 – Present",
+        summary: "I own partnerships and ecosystem growth for Pard Wallet, turning relationships with other Web3 teams into real reach for the product.",
+        points: [
+          "Secured partnerships with blockchain projects, DAOs and DeFi protocols, including token integrations and exchange collaborations.",
+          "Led ecosystem growth initiatives and community-driven campaigns to widen adoption and build trust in the brand.",
+          "Built and manage the strategic relationships that raise Pard Wallet’s visibility across the Web3 and DeFi space.",
+        ],
+        images: [
+          { label: "Partnership announcements", src: null },
+          { label: "Campaign results", src: null },
+        ],
+      },
+      {
+        id: "arbitrum",
+        company: "Arbitrum",
+        role: "Ambassador",
+        period: "July 2025 – Present",
+        summary: "I explain Arbitrum’s Layer 2 scaling to the people who build on it and use it, in plain language and from their point of view.",
+        points: [
+          "Create and share educational content that promotes Arbitrum’s scaling solutions and amplifies ecosystem updates.",
+          "Talk with developers and users about what speed, scalability and lower costs mean for them in practice.",
+          "Support community discussions and awareness campaigns that help new users adopt Arbitrum and keep its presence strong in Web3.",
+        ],
+        images: [
+          { label: "Educational content", src: null },
+          { label: "Community event", src: null },
+        ],
+      },
+      {
+        id: "cryptoauto",
+        company: "CryptoAuto",
+        role: "Outreach Manager",
+        period: "July 2025 – Present",
+        summary: "I run outreach for a brand that sits between crypto and cars, which means speaking to two audiences that rarely overlap.",
+        points: [
+          "Designed and ran outreach strategies that expand visibility across Web3 and automotive communities.",
+          "Secured strategic partnerships and coordinated influencer and KOL collaborations to boost brand awareness.",
+          "Drove engagement campaigns that connect with crypto-native users and car enthusiasts alike, growing the community and its adoption.",
+        ],
+        images: [
+          { label: "Outreach campaign", src: null },
+          { label: "KOL collaboration", src: null },
+        ],
+      },
+      {
+        id: "zivoe",
+        company: "Zivoe",
+        role: "Ambassador",
+        period: "June 2025 – Present",
+        summary: "I put Zivoe’s DeFi solutions in front of crypto-native users, institutions and DeFi participants worldwide.",
+        points: [
+          "Write articles and X threads that show what Zivoe’s DeFi solutions do and why they matter.",
+          "Start and sustain community discussions that lift the project’s visibility and sharpen its positioning.",
+          "Build awareness and engagement across crypto-native users, institutions and the wider global DeFi audience.",
+        ],
+        images: [
+          { label: "Article or X thread", src: null },
+          { label: "Community discussion", src: null },
+        ],
+      },
+      {
+        id: "quranium",
+        company: "Quranium",
+        role: "Ambassador",
+        period: "June 2025 – Present",
+        summary: "I help Quranium’s mission land with the Web3 community, working closely with the core team so the message stays consistent.",
+        points: [
+          "Produce tailored content that explains Quranium’s mission and value within the Web3 ecosystem.",
+          "Drive conversations on social platforms to widen visibility and engagement.",
+          "Work with the core team on consistent messaging that attracts supporters and keeps them.",
+        ],
+        images: [
+          { label: "Content piece", src: null },
+          { label: "Community conversation", src: null },
+        ],
+      },
+      {
+        id: "skytrade",
+        company: "SkyTrade",
+        role: "Ambassador",
+        period: "June 2025 – Present",
+        summary: "I tell SkyTrade’s story and bring people into its community, from first-time users to long-standing traders.",
+        points: [
+          "Produce engaging content that drives visibility and shows SkyTrade’s vision.",
+          "Encourage active community participation and help new users get onboarded.",
+          "Support campaigns that build momentum among traders and long-term community members.",
+        ],
+        images: [
+          { label: "Campaign visuals", src: null },
+          { label: "Community momentum", src: null },
+        ],
+      },
+    ],
+  },
   nav: [
     { id: "top", label: "Home" },
     { id: "about", label: "About" },
