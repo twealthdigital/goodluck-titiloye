@@ -57,7 +57,9 @@ button { font: inherit; color: inherit; }
 
 /* clear frosted glass behind the header: blur only, no tint, reaches the very top, soft bottom edge */
 .header::before {
-  content: ""; position: absolute; inset: 0 0 -22px 0;
+  content: ""; position: absolute; inset: 0 0 auto 0;
+  /* only the logo + nav row: top padding + bar height + a soft 22px fade (the hidden mobile menu must not stretch it) */
+  height: calc(var(--top-offset, 14px) + var(--header-h) + 22px);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   -webkit-mask-image: linear-gradient(#000 68%, transparent);
           mask-image: linear-gradient(#000 68%, transparent);
