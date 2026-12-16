@@ -260,7 +260,7 @@ button { font: inherit; color: inherit; }
     grid-template-areas: "media ." "media title" "media about" "media actions" "media ." "media socials";
     /* column hugs the portrait so the text sits close to him */
     grid-template-columns: min(52%, calc((100svh - 100px) * 1.04)) minmax(0, 1fr);
-    grid-template-rows: 1fr auto auto auto 1fr auto;
+    grid-template-rows: 0.4fr auto auto auto 1.6fr auto;
     gap: 0;
   }
   .hero__title, .hero__about, .hero__actions, .hero__socials { padding-right: var(--gutter); }
