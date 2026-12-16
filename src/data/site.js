@@ -40,8 +40,8 @@ export const site = {
   },
   experience: {
     heading: "Where I’ve been working.",
-    accent: "Six Web3 teams.",
-    text: "Business development, outreach and ambassador roles, all remote and all current. Each one is about getting a project in front of the right people and keeping them engaged.",
+    accent: "Five Web3 teams.",
+    text: "Business development and ambassador roles, all remote and all current. Each one is about getting a project in front of the right people and keeping them engaged.",
     // Taken from his resume. Image slots: set `src` (e.g. "/images/experience/pard-wallet-1.webp") to replace a placeholder.
     roles: [
       {
@@ -77,22 +77,6 @@ export const site = {
         ],
       },
       {
-        id: "cryptoauto",
-        company: "CryptoAuto",
-        role: "Outreach Manager",
-        period: "July 2025 – Present",
-        summary: "I run outreach for a brand that sits between crypto and cars, which means speaking to two audiences that rarely overlap.",
-        points: [
-          "Designed and ran outreach strategies that expand visibility across Web3 and automotive communities.",
-          "Secured strategic partnerships and coordinated influencer and KOL collaborations to boost brand awareness.",
-          "Drove engagement campaigns that connect with crypto-native users and car enthusiasts alike, growing the community and its adoption.",
-        ],
-        images: [
-          { label: "Outreach campaign", src: null },
-          { label: "KOL collaboration", src: null },
-        ],
-      },
-      {
         id: "zivoe",
         company: "Zivoe",
         role: "Ambassador",
@@ -120,8 +104,8 @@ export const site = {
           "Work with the core team on consistent messaging that attracts supporters and keeps them.",
         ],
         images: [
-          { label: "Content piece", src: null },
-          { label: "Community conversation", src: null },
+          { label: "Quranium logo", src: "/images/experience/quranium-logo.webp", kind: "logo" },
+          { label: "Quranium on X", src: null },
         ],
       },
       {
@@ -140,6 +124,16 @@ export const site = {
           { label: "SkyTrade on X", src: "/images/experience/skytrade-profile.webp", kind: "screenshot" },
         ],
       },
+    ],
+  },
+  writing: {
+    heading: "I write for the community.",
+    accent: "Threads and posts on X.",
+    text: "Short posts and threads that explain projects in plain language. Tap a post to read it, reply or share it on X.",
+    posts: [
+      { url: "https://x.com/tgoluwaferanmi/status/2034191439937077293" },
+      { url: "https://x.com/tgoluwaferanmi/status/2014726611992445158" },
+      { url: "https://x.com/tgoluwaferanmi/status/2008489747929264161" },
     ],
   },
   nav: [

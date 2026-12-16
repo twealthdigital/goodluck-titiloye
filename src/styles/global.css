@@ -487,3 +487,17 @@ button { font: inherit; color: inherit; }
   .role { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); column-gap: 64px; padding: 48px 0 56px; }
   .role__meta { position: sticky; top: 110px; align-self: start; }
 }
+
+/* ---------- Writing ---------- */
+#writing { background: #232226; color: var(--cream); border-bottom: 0; }
+.writing__inner { max-width: var(--maxw); margin-inline: auto; padding: clamp(64px, 9vw, 128px) var(--gutter); }
+.writing__head { display: grid; gap: 24px; margin-bottom: clamp(40px, 6vw, 72px); }
+.writing h2 { margin: 0; font-size: clamp(2.7rem, 7.5vw, 6.5rem); line-height: 0.98; letter-spacing: -0.05em; font-weight: 800; }
+.writing h2 span { display: block; color: var(--orange); }
+.writing__head p { margin: 0; max-width: 46ch; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.5; color: var(--muted-on-dark); }
+.posts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.posts li { min-width: 0; }
+.posts .twitter-tweet { margin: 0 !important; }
+.posts blockquote:not(.twitter-tweet-rendered) { margin: 0; padding: 24px; border: 1.5px dashed rgba(244, 241, 236, 0.35); border-radius: 22px; }
+.posts blockquote a { font-weight: 600; color: var(--orange); }
+@media (min-width: 900px) { .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
