@@ -468,7 +468,9 @@ button { font: inherit; color: inherit; }
 
 .role__images { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 30px; }
 .slot { margin: 0; }
-.slot__frame { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 22px; object-fit: cover; }
+.slot__frame { display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; object-fit: cover; object-position: top; }
+.slot__frame--logo { display: grid; place-items: center; background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(0, 0, 0, 0.12); }
+.slot__frame--logo img { width: 56%; height: auto; border-radius: 22%; }
 .slot__frame--empty {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
   color: rgba(0, 0, 0, 0.5); font-size: 0.9rem; font-weight: 500;

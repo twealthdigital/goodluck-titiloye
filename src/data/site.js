@@ -72,8 +72,8 @@ export const site = {
           "Support community discussions and awareness campaigns that help new users adopt Arbitrum and keep its presence strong in Web3.",
         ],
         images: [
-          { label: "Educational content", src: null },
-          { label: "Community event", src: null },
+          { label: "Arbitrum logo", src: "/images/experience/arbitrum-logo.webp", kind: "logo" },
+          { label: "Arbitrum on X", src: "/images/experience/arbitrum-profile.webp", kind: "screenshot" },
         ],
       },
       {
@@ -104,8 +104,8 @@ export const site = {
           "Build awareness and engagement across crypto-native users, institutions and the wider global DeFi audience.",
         ],
         images: [
-          { label: "Article or X thread", src: null },
-          { label: "Community discussion", src: null },
+          { label: "Zivoe logo", src: "/images/experience/zivoe-logo.webp", kind: "logo" },
+          { label: "Zivoe on X", src: "/images/experience/zivoe-profile.webp", kind: "screenshot" },
         ],
       },
       {
@@ -136,8 +136,8 @@ export const site = {
           "Support campaigns that build momentum among traders and long-term community members.",
         ],
         images: [
-          { label: "Campaign visuals", src: null },
-          { label: "Community momentum", src: null },
+          { label: "SkyTrade logo", src: "/images/experience/skytrade-logo.webp", kind: "logo" },
+          { label: "SkyTrade on X", src: "/images/experience/skytrade-profile.webp", kind: "screenshot" },
         ],
       },
     ],

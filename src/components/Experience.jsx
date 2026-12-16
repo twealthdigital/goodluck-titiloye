@@ -3,7 +3,11 @@ import { site } from "../data/site.js";
 function ImageSlot({ image, company }) {
   return (
     <figure className="slot">
-      {image.src ? (
+      {image.src && image.kind === "logo" ? (
+        <div className="slot__frame slot__frame--logo">
+          <img src={image.src} alt={`${company}: ${image.label}`} loading="lazy" />
+        </div>
+      ) : image.src ? (
         <img className="slot__frame" src={image.src} alt={`${company}: ${image.label}`} loading="lazy" />
       ) : (
         <div className="slot__frame slot__frame--empty">
