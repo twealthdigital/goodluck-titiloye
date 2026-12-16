@@ -260,7 +260,7 @@ button { font: inherit; color: inherit; }
     height: 100svh; min-height: 640px; padding: 100px 0 0;
     grid-template-areas: "media ." "media title" "media about" "media actions" "media ." "media socials";
     /* column hugs the portrait so the text sits close to him */
-    grid-template-columns: min(44%, calc((100svh - 100px) * 0.96)) minmax(0, 1fr);
+    grid-template-columns: min(52%, calc((100svh - 100px) * 1.04)) minmax(0, 1fr);
     grid-template-rows: 1fr auto auto auto 1fr auto;
     gap: 0;
   }
@@ -270,5 +270,5 @@ button { font: inherit; color: inherit; }
   .hero__socials { justify-self: start; margin: 0 0 40px 160px; }
   .hero__media { align-self: stretch; min-height: 0; }
   .hero__media img { position: absolute; bottom: 0; left: 0; height: 100%; object-fit: contain; object-position: left bottom; }
-  .hero__glass { right: 0; bottom: 28px; }
+  .hero__glass { right: -88px; bottom: 10px; }
 }
