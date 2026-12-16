@@ -11,11 +11,13 @@ export const site = {
     photo: "/images/portrait.webp",
     building: { label: "Currently building", name: "Orboltlabs", text: "An AI execution layer for Solana, powered by our own agentic AI." },
     action: { label: "View ventures", href: "#ventures" },
-    // Replace each href with the real profile link.
+    // Contact links, taken from his resume.
     socials: [
-      { label: "X", href: "#contact" },
-      { label: "LinkedIn", href: "#contact" },
-      { label: "Telegram", href: "#contact" },
+      { label: "X", href: "https://x.com/iam_smith02" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/oluwaferanmi-david-55654b37b" },
+      { label: "Telegram", href: "https://t.me/iam_smith02" },
+      { label: "Email", href: "mailto:smithofweb3@gmail.com" },
+      { label: "0915 993 4185", href: "tel:+2349159934185" },
     ],
   },
   nav: [
