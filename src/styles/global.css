@@ -384,7 +384,7 @@ button { font: inherit; color: inherit; }
   .hero__float div { position: absolute; z-index: 1; display: flex; flex-direction: column-reverse; }
   .hero__float div:first-child { left: 0; top: 26%; }
   .hero__float div:last-child { right: 0; top: 9%; align-items: flex-end; text-align: right; }
-  .hero__float dd { margin: 0; font-size: 1.25rem; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .hero__float dd { margin: 0; font-weight: 700; font-size: 1.25rem; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .hero__float dd span:not(.count) { color: var(--orange); }
   .hero__float dt { margin-top: 3px; font-size: 0.64rem; line-height: 1.25; white-space: pre-line; }
   .hero__stats div:nth-child(-n + 2) { display: none; }
