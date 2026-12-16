@@ -398,15 +398,17 @@ button { font: inherit; color: inherit; }
   .hero__actions .btn { flex: 1 1 0; min-width: 0; padding-inline: 8px; white-space: nowrap; font-size: clamp(0.78rem, 3.8vw, 0.9rem); }
 }
 
-/* Phones and tablets: two small counters beside the head (left one lower, right one higher) */
+/* Phones and tablets: three small counters around the head (left one lower, right ones at two heights) */
 .hero__float { display: none; }
 @media (max-width: 899px) {
   .hero__float { display: block; margin: 0; }
   .hero__float div { position: absolute; z-index: 1; display: flex; flex-direction: column-reverse; }
   .hero__float div:first-child { left: 0; top: 26%; }
-  .hero__float div:last-child { right: 0; top: 9%; align-items: flex-end; text-align: right; }
+  .hero__float div:nth-child(n + 2) { right: 0; align-items: flex-end; text-align: right; }
+  .hero__float div:nth-child(2) { top: 4%; }
+  .hero__float div:nth-child(3) { top: 46%; }
   .hero__float dd { margin: 0; font-weight: 700; font-size: 1.25rem; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .hero__float dd span:not(.count) { color: var(--orange); }
   .hero__float dt { margin-top: 3px; font-size: 0.64rem; line-height: 1.25; white-space: pre-line; }
-  .hero__stats div:nth-child(-n + 2) { display: none; }
+  .hero__stats { display: none; }
 }

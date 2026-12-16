@@ -19,7 +19,7 @@ export default function Hero() {
       <div className="hero__media">
         <img src={photo} alt={`Portrait of ${site.name}`} width="1280" height="1229" />
         <dl className="hero__float">
-          {stats.slice(0, 2).map((s) => (
+          {stats.slice(0, 3).map((s) => (
             <div key={s.label}>
               <dt>{s.label}</dt>
               <dd><CountUp value={s.value} /><span>{s.suffix}</span></dd>
