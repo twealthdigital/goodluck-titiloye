@@ -11,6 +11,12 @@ export const site = {
     photo: "/images/portrait.webp",
     building: { label: "Currently building", name: "Orboltlabs", text: "An AI execution layer for Solana, powered by our own agentic AI." },
     action: { label: "View ventures", href: "#ventures" },
+    // Figures from his resume.
+    stats: [
+      { value: 10, suffix: "+", label: "Blockchain projects" },
+      { value: 5000, suffix: "+", label: "New users acquired" },
+      { value: 200, suffix: "%+", label: "Engagement growth" },
+    ],
     // Contact links, taken from his resume.
     socials: [
       { icon: "x", label: "X", href: "https://x.com/iam_smith02" },

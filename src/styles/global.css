@@ -223,7 +223,7 @@ button { font: inherit; color: inherit; }
 /* ---------- Hero ---------- */
 .hero {
   display: grid; gap: 28px; justify-items: start;
-  grid-template-areas: "title" "media" "about" "actions" "socials";
+  grid-template-areas: "title" "media" "about" "actions" "stats" "socials";
   grid-template-columns: minmax(0, 1fr);
   padding: 110px var(--gutter) 48px; overflow: hidden;
 }
@@ -254,7 +254,7 @@ button { font: inherit; color: inherit; }
 @media (min-width: 900px) {
   .hero {
     height: 100svh; min-height: 640px; padding: 100px 0 0;
-    grid-template-areas: "media ." "media title" "media about" "media actions" "media .";
+    grid-template-areas: "media ." "media title" "media about" "media actions" "media stats";
     /* column hugs the portrait so the text sits close to him */
     grid-template-columns: min(52%, calc((100svh - 100px) * 1.04)) minmax(0, 1fr);
     grid-template-rows: 0.4fr auto auto auto 1.6fr;
@@ -299,3 +299,13 @@ button { font: inherit; color: inherit; }
 
 /* thin outline first, solid black with an orange icon on hover */
 .hero__socials a { border-width: 1.5px; }
+
+/* counters: big number above its label */
+.hero__stats { grid-area: stats; display: flex; flex-wrap: wrap; gap: 20px 44px; margin: 0; }
+.hero__stats div { display: flex; flex-direction: column-reverse; }
+.hero__stats dd { margin: 0; font-size: clamp(2.4rem, 3.4vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.hero__stats dd span { color: var(--orange); }
+.hero__stats dt { margin-top: 6px; font-size: 0.95rem; font-weight: 600; }
+@media (min-width: 900px) {
+  .hero__stats { align-self: center; margin-left: clamp(110px, 11vw, 190px); padding-right: 112px; }
+}

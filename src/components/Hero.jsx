@@ -1,5 +1,6 @@
 import { FaLinkedinIn, FaTelegram, FaWhatsapp, FaXTwitter } from "react-icons/fa6";
 import { FiMail, FiPhone } from "react-icons/fi";
+import CountUp from "./CountUp.jsx";
 import { site } from "../data/site.js";
 import Button from "./Button.jsx";
 import CvButton from "./CvButton.jsx";
@@ -7,7 +8,7 @@ import CvButton from "./CvButton.jsx";
 const icons = { x: FaXTwitter, linkedin: FaLinkedinIn, telegram: FaTelegram, email: FiMail, phone: FiPhone, whatsapp: FaWhatsapp };
 
 export default function Hero() {
-  const { alias, role, intro, photo, building, action, socials } = site.hero;
+  const { alias, role, intro, photo, building, action, socials, stats } = site.hero;
   return (
     <section id="top" className="hero" aria-labelledby="hero-name">
       <div className="hero__title">
@@ -34,6 +35,15 @@ export default function Hero() {
         <CvButton label="Download CV" />
         <Button href={action.href} icon={false}>{action.label}</Button>
       </div>
+
+      <dl className="hero__stats">
+        {stats.map((s) => (
+          <div key={s.label}>
+            <dt>{s.label}</dt>
+            <dd><CountUp value={s.value} /><span>{s.suffix}</span></dd>
+          </div>
+        ))}
+      </dl>
 
       <ul className="hero__socials" aria-label="Social links">
         {socials.map((s) => {
