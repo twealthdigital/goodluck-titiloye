@@ -28,13 +28,14 @@ export const site = {
     ],
   },
   about: {
-    heading: "I build Web3 ventures.",
-    accent: "Then I grow them.",
-    text: "I’m Goodluck, a founder and growth operator. Right now I’m building Orboltlabs, an AI execution layer for Solana powered by our own agentic AI.",
+    // Taken from his resume (Orboltlabs comes from the hero).
+    heading: "I grow Web3 projects.",
+    accent: "Partners, people, users.",
+    text: "I’m Goodluck, working in business development, content and community. I do business development at Pard Wallet, manage outreach at CryptoAuto and represent Arbitrum as an ambassador. I’m also building Orboltlabs.",
     focus: [
-      { title: "Business development", text: "Opening the right doors and turning them into real opportunities." },
-      { title: "Partnerships", text: "Bringing projects together so both sides grow." },
-      { title: "Go-to-market", text: "Taking a product from built to used." },
+      { title: "Partnerships", text: "Deals with blockchain projects, DAOs and DeFi protocols, including token integrations." },
+      { title: "Community and content", text: "Articles, X threads and conversations that get people involved and keep them around." },
+      { title: "Go-to-market", text: "Growth campaigns, outreach and KOL collaborations that bring in users." },
     ],
   },
   nav: [
