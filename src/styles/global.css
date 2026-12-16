@@ -309,7 +309,7 @@ button { font: inherit; color: inherit; }
 .hero__accent { color: var(--orange); font-weight: 700; white-space: nowrap; }
 
 /* rounded bottom-right corner, with the About colour showing behind it */
-.hero { position: relative; z-index: 1; background: var(--bg); border-bottom-right-radius: clamp(40px, 6vw, 96px); }
+.hero { position: relative; z-index: 2; background: var(--bg); border-bottom-right-radius: clamp(40px, 6vw, 96px); }
 #about { margin-top: -96px; padding-top: 96px; }
 .about__inner {
   max-width: var(--maxw); margin-inline: auto;
@@ -455,7 +455,7 @@ button { font: inherit; color: inherit; }
 .experience h2 span { display: block; color: var(--orange); }
 .experience__head p { margin: 0; max-width: 46ch; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.5; }
 
-.roles { border-top: 2px solid var(--ink); }
+.roles { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
 .role { display: grid; gap: 24px; padding: 36px 0 44px; border-bottom: 1px solid rgba(0, 0, 0, 0.2); }
 .role__meta h3 { margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.02; letter-spacing: -0.045em; font-weight: 800; }
 .role__title { margin: 8px 0 0; font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; }

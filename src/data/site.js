@@ -40,7 +40,7 @@ export const site = {
   },
   experience: {
     heading: "Where I’ve been working.",
-    accent: "Six Web3 teams since 2025.",
+    accent: "Six Web3 teams.",
     text: "Business development, outreach and ambassador roles, all remote and all current. Each one is about getting a project in front of the right people and keeping them engaged.",
     // Taken from his resume. Image slots: set `src` (e.g. "/images/experience/pard-wallet-1.webp") to replace a placeholder.
     roles: [
