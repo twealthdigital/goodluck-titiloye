@@ -22,19 +22,20 @@ export default function Hero() {
 
       <div className="hero__about">
         <p>{intro}</p>
-        <ul>
-          {socials.map((s) => (
-            <li key={s.label}>
-              <a href={s.href} {...(s.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}>{s.label}</a>
-            </li>
-          ))}
-        </ul>
       </div>
 
       <div className="hero__actions">
         <CvButton label="Download CV" />
         <Button href={action.href} icon={false}>{action.label}</Button>
       </div>
+
+      <ul className="hero__socials" aria-label="Social links">
+        {socials.map((s) => (
+          <li key={s.label}>
+            <a href={s.href} {...(s.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}>{s.label}</a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
