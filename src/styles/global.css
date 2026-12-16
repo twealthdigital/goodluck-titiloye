@@ -163,11 +163,16 @@ button { font: inherit; color: inherit; }
 .cv__icon { flex: none; }
 
 /* Burger (two lines) */
-.burger { gap: 5px; }
-.burger__line { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.3s var(--ease); }
-.is-open .burger { border-color: var(--orange); color: var(--orange); }
-.is-open .burger__line:nth-child(1) { transform: translateY(3.5px) rotate(45deg); }
-.is-open .burger__line:nth-child(2) { transform: translateY(-3.5px) rotate(-45deg); }
+/* just two bars, one long one short: no background, no outline */
+.burger { gap: 6px; justify-items: end; align-content: center; background: none; border: 0; border-radius: 0; color: inherit; padding: 0; }
+.burger:hover { border: 0; color: var(--orange); }
+.burger__line { display: block; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform 0.3s var(--ease), width 0.3s var(--ease); }
+.burger__line:nth-child(1) { width: 26px; }
+.burger__line:nth-child(2) { width: 15px; }
+.is-open .burger { color: var(--orange); }
+.is-open .burger__line:nth-child(1), .is-open .burger__line:nth-child(2) { width: 24px; }
+.is-open .burger__line:nth-child(1) { transform: translateY(4.25px) rotate(45deg); }
+.is-open .burger__line:nth-child(2) { transform: translateY(-4.25px) rotate(-45deg); }
 
 /* Mobile menu panel */
 .menu {
@@ -345,4 +350,13 @@ button { font: inherit; color: inherit; }
 .header {
   padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
   padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+/* Below desktop the bar only holds the burger: drop the pill so just the two bars show.
+   Bars are black on light backgrounds and white over dark sections. */
+@media (max-width: 1099px) {
+  .header__bar { background: transparent; border: 0; box-shadow: none; padding-inline: 0; color: var(--ink); }
+  .header.is-scrolled .header__bar { box-shadow: none; }
+  .header.is-on-dark .header__bar { color: #fff; }
+  .header.is-open .header__bar { color: var(--orange); }
 }

@@ -1,6 +1,6 @@
-import { memo, useCallback, useEffect, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { site } from "../data/site.js";
-import { useActiveSection, useHeaderState } from "../hooks/useHeaderState.js";
+import { useActiveSection, useHeaderState, useOverDark } from "../hooks/useHeaderState.js";
 import Logo from "./Logo.jsx";
 import NavList from "./NavList.jsx";
 import Button from "./Button.jsx";
@@ -11,6 +11,8 @@ function Header() {
   const { scrolled } = useHeaderState();
   const active = useActiveSection(ids);
   const [open, setOpen] = useState(false);
+  const barRef = useRef(null);
+  const onDark = useOverDark(barRef);
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -30,7 +32,7 @@ function Header() {
     };
   }, [open, close]);
 
-  const cls = ["header", scrolled && "is-scrolled", open && "is-open"]
+  const cls = ["header", scrolled && "is-scrolled", open && "is-open", onDark && "is-on-dark"]
     .filter(Boolean)
     .join(" ");
 
@@ -41,7 +43,7 @@ function Header() {
         <div className="header__row">
           <Logo name={site.name} />
 
-          <div className="header__bar">
+          <div className="header__bar" ref={barRef}>
           <nav className="nav" aria-label="Primary">
             <NavList items={site.nav} current={active ?? "top"} />
           </nav>
