@@ -327,3 +327,22 @@ button { font: inherit; color: inherit; }
 @media (min-width: 900px) and (max-width: 1279px) {
   .hero__stats { flex-wrap: wrap; }
 }
+
+/* ---------- Phones only: top spacing that follows the device's safe area ----------
+   Tablets and desktop are untouched (this block stops at 767px).
+   - Phones that report a safe-area inset (notch / Dynamic Island): inset + the original 14px,
+     so the header sits exactly where it did before.
+   - Phones with no safe area (inset = 0): the header and hero content come down a bit (30px).
+   Needs viewport-fit=cover in index.html, otherwise browsers always report 0. */
+@media (max-width: 767px) {
+  :root { --top-offset: max(30px, calc(env(safe-area-inset-top, 0px) + 14px)); }
+  .header { padding-top: var(--top-offset); }
+  .hero { padding-top: calc(var(--top-offset) + 96px); }
+  .menu { max-height: calc(100svh - var(--header-h) - var(--top-offset) - 26px); }
+}
+
+/* Landscape phones with a notch: keep the header clear of it */
+.header {
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
