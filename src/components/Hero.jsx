@@ -53,30 +53,18 @@ export default function Hero() {
         ))}
       </dl>
 
-      <div className="hero__socials-wrap">
-        <ul className="hero__socials" aria-label="Social links">
-          {/* second copy only feeds the seamless marquee on small screens */}
-          {[0, 1].flatMap((copy) =>
-            socials.map((s) => {
-              const Icon = icons[s.icon];
-              const dup = copy === 1;
-              return (
-                <li key={`${copy}-${s.icon}`} className={dup ? "is-dup" : undefined} aria-hidden={dup || undefined}>
-                  <a
-                    href={s.href}
-                    aria-label={s.label}
-                    title={s.label}
-                    tabIndex={dup ? -1 : undefined}
-                    {...(s.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
-                  >
-                    <Icon aria-hidden="true" />
-                  </a>
-                </li>
-              );
-            })
-          )}
-        </ul>
-      </div>
+      <ul className="hero__socials" aria-label="Social links">
+        {socials.map((s) => {
+          const Icon = icons[s.icon];
+          return (
+            <li key={s.icon}>
+              <a href={s.href} aria-label={s.label} title={s.label} {...(s.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}>
+                <Icon aria-hidden="true" />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
