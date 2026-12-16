@@ -335,17 +335,22 @@ button { font: inherit; color: inherit; }
   .hero__stats { flex-wrap: wrap; }
 }
 
-/* ---------- Phones only: top spacing that follows the device's safe area ----------
+/* ---------- Phones only: top spacing ----------
    Tablets and desktop are untouched (this block stops at 767px).
-   - Phones that report a safe-area inset (notch / Dynamic Island): inset + the original 14px,
-     so the header sits exactly where it did before.
-   - Phones with no safe area (inset = 0): the header and hero content come down a bit (30px).
-   Needs viewport-fit=cover in index.html, otherwise browsers always report 0. */
+   Default (notched / Dynamic Island / punch-hole phones): the original 14px, plus the device's
+   own top inset when it reports one, so the header sits right under the status bar.
+   Older flat-screen phones (16:9-ish, no notch, no safe area) get a bit more room: 30px.
+   Browsers report a 0 safe-area inset inside normal browser mode even on notched phones, so
+   the safe area alone can't tell them apart; the screen shape (device aspect ratio) does. */
 @media (max-width: 767px) {
-  :root { --top-offset: max(30px, calc(env(safe-area-inset-top, 0px) + 14px)); }
+  :root { --top-offset: calc(env(safe-area-inset-top, 0px) + 14px); }
   .header { padding-top: var(--top-offset); }
   .hero { padding-top: calc(var(--top-offset) + 96px); }
   .menu { max-height: calc(100svh - var(--header-h) - var(--top-offset) - 26px); }
+}
+/* screen width/height >= 0.52 (taller than 1.92:1 is a modern notched phone, so this is the older flat ones) */
+@media (max-width: 767px) and (max-device-width: 767px) and (min-device-aspect-ratio: 52/100) {
+  :root { --top-offset: max(30px, calc(env(safe-area-inset-top, 0px) + 14px)); }
 }
 
 /* Landscape phones with a notch: keep the header clear of it */
