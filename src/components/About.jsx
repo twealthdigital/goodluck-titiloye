@@ -10,6 +10,7 @@ export default function About() {
         <div className="about__body">
           <p>{text}</p>
           <Button href={site.cta.href}>{site.cta.label}</Button>
+          <img className="about__path" src="/images/growth-path.webp" alt="" width="1200" height="220" loading="lazy" />
         </div>
         <ul className="about__focus">
           {focus.map((f) => (
