@@ -5,6 +5,7 @@ export const site = {
   cta: { label: "Let's talk", href: "#contact" },
   cv: { label: "CV", href: "/cv.pdf", fileName: "Oluwaferanmi-Smith-David-Resume.pdf" },
   hero: {
+    alias: "(Smith)",
     role: "Web3 entrepreneur, founder and growth operator",
     intro: "I build Web3 ventures and grow them through business development, partnerships and go-to-market strategy.",
     photo: "/images/portrait.webp",

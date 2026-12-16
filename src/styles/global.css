@@ -230,6 +230,8 @@ button { font: inherit; color: inherit; }
 }
 .hero__title { grid-area: title; }
 .hero h1 { margin: 0; font-size: clamp(2.6rem, 4.4vw, 5.5rem); line-height: 1; letter-spacing: -0.05em; font-weight: 800; }
+.hero h1 { text-shadow: 0 2px 0 rgba(0, 0, 0, 0.18), 0 6px 14px rgba(0, 0, 0, 0.22); }
+.hero h1 span { display: block; }
 .hero__title p { margin: 16px 0 0; font-size: clamp(1.2rem, 2vw, 1.75rem); line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; }
 .hero__media { grid-area: media; position: relative; justify-self: stretch; }
 .hero__media img { display: block; width: 100%; height: auto; }

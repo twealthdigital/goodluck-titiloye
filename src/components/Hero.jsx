@@ -3,11 +3,11 @@ import Button from "./Button.jsx";
 import CvButton from "./CvButton.jsx";
 
 export default function Hero() {
-  const { role, intro, photo, building, action, socials } = site.hero;
+  const { alias, role, intro, photo, building, action, socials } = site.hero;
   return (
     <section id="top" className="hero" aria-labelledby="hero-name">
       <div className="hero__title">
-        <h1 id="hero-name">{site.name}</h1>
+        <h1 id="hero-name">{site.name} <span>{alias}</span></h1>
         <p>{role}</p>
       </div>
 
