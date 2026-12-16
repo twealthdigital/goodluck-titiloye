@@ -3,7 +3,7 @@ import { site } from "./data/site.js";
 
 // Temporary stand-ins so scroll behaviour and active links can be tested.
 // Replace with real sections as they are built.
-const sections = [...site.nav.map((n) => n.id), "contact"];
+const sections = [...site.nav.map((n) => n.id).filter((id) => id !== "top"), "contact"];
 
 export default function App() {
   return (

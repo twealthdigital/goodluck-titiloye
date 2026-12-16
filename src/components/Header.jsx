@@ -2,6 +2,7 @@ import { memo, useCallback, useEffect, useState } from "react";
 import { site } from "../data/site.js";
 import { useActiveSection, useHeaderState } from "../hooks/useHeaderState.js";
 import Logo from "./Logo.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 const ids = site.nav.map((n) => n.id);
 
@@ -16,7 +17,7 @@ function Header() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => e.key === "Escape" && close();
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia("(min-width: 1100px)");
     const onMq = () => mq.matches && close();
     document.addEventListener("keydown", onKey);
     mq.addEventListener("change", onMq);
@@ -46,7 +47,7 @@ function Header() {
                   <a
                     className="nav__link"
                     href={`#${item.id}`}
-                    aria-current={active === item.id ? "true" : undefined}
+                    aria-current={(active ?? "top") === item.id ? "true" : undefined}
                   >
                     {item.label}
                   </a>
@@ -56,18 +57,18 @@ function Header() {
           </nav>
 
           <div className="header__actions">
-            <a className="btn btn--solid header__cta" href={site.cta.href}>
+            <ThemeToggle />
+            <a className="btn header__cta" href={site.cta.href}>
               {site.cta.label}
             </a>
             <button
               type="button"
-              className="burger"
+              className="icon-btn burger"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((v) => !v)}
             >
-              <span className="burger__line" />
               <span className="burger__line" />
               <span className="burger__line" />
             </button>
@@ -82,14 +83,14 @@ function Header() {
                   className="menu__link"
                   href={`#${item.id}`}
                   onClick={close}
-                  aria-current={active === item.id ? "true" : undefined}
+                  aria-current={(active ?? "top") === item.id ? "true" : undefined}
                 >
                   {item.label}
                 </a>
               </li>
             ))}
           </ul>
-          <a className="btn btn--solid btn--block" href={site.cta.href} onClick={close}>
+          <a className="btn btn--block" href={site.cta.href} onClick={close}>
             {site.cta.label}
           </a>
         </div>

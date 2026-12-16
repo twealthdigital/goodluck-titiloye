@@ -4,10 +4,10 @@ export const site = {
   name: "Goodluck Titiloye",
   cta: { label: "Let's talk", href: "#contact" },
   nav: [
+    { id: "top", label: "Home" },
     { id: "about", label: "About" },
     { id: "experience", label: "Experience" },
     { id: "ventures", label: "Ventures" },
-    { id: "skills", label: "Skills" },
     { id: "milestones", label: "Milestones" },
     { id: "writing", label: "Writing" },
   ],
