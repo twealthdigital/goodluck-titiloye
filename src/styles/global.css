@@ -314,7 +314,7 @@ button { font: inherit; color: inherit; }
 .hero__stats { grid-area: stats; display: flex; flex-wrap: wrap; gap: 20px 44px; margin: 0; }
 .hero__stats div { display: flex; flex-direction: column-reverse; }
 .hero__stats dd { margin: 0; font-size: clamp(2.4rem, 3.4vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
-.hero__stats dd span { color: var(--orange); }
+.hero__stats dd span:not(.count) { color: var(--orange); }
 .hero__stats dt { margin-top: 6px; font-size: 0.95rem; font-weight: 600; }
 @media (min-width: 900px) {
   .hero__stats { align-self: center; margin-left: clamp(110px, 11vw, 190px); padding-right: 112px; }
@@ -375,4 +375,17 @@ button { font: inherit; color: inherit; }
   .hero__glass { left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); width: auto; bottom: -88px; }
   .hero__actions { flex-wrap: nowrap; justify-self: stretch; max-width: 440px; gap: 10px; }
   .hero__actions .btn { flex: 1 1 0; min-width: 0; padding-inline: 8px; white-space: nowrap; font-size: clamp(0.78rem, 3.8vw, 0.9rem); }
+}
+
+/* Phones and tablets: two small counters beside the head (left one lower, right one higher) */
+.hero__float { display: none; }
+@media (max-width: 899px) {
+  .hero__float { display: block; margin: 0; }
+  .hero__float div { position: absolute; z-index: 1; display: flex; flex-direction: column-reverse; }
+  .hero__float div:first-child { left: 0; top: 26%; }
+  .hero__float div:last-child { right: 0; top: 9%; align-items: flex-end; text-align: right; }
+  .hero__float dd { margin: 0; font-size: 1.25rem; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .hero__float dd span:not(.count) { color: var(--orange); }
+  .hero__float dt { margin-top: 3px; font-size: 0.64rem; line-height: 1.25; white-space: pre-line; }
+  .hero__stats div:nth-child(-n + 2) { display: none; }
 }

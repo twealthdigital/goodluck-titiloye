@@ -1,21 +1,29 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-// Counts from 0 to value once, on load.
-export default function CountUp({ value, duration = 1400 }) {
+// Counts from 0 to value once, starting when the number is actually on screen.
+export default function CountUp({ value, duration = 2200 }) {
   const [n, setN] = useState(0);
+  const ref = useRef(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setN(value);
     let frame, start;
     const tick = (t) => {
       start ??= t;
       const p = Math.min((t - start) / duration, 1);
-      setN(Math.round(value * (1 - (1 - p) ** 3)));
+      setN(Math.round(value * (1 - (1 - p) ** 2)));
       if (p < 1) frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    const seen = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      seen.disconnect();
+      frame = requestAnimationFrame(tick);
+    });
+    seen.observe(ref.current);
+    return () => {
+      seen.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [value, duration]);
 
-  return n.toLocaleString("en-GB");
+  return <span ref={ref} className="count">{n.toLocaleString("en-GB")}</span>;
 }
