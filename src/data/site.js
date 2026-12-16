@@ -3,6 +3,7 @@
 export const site = {
   name: "Goodluck Titiloye",
   cta: { label: "Let's talk", href: "#contact" },
+  cv: { label: "CV", href: "/cv.pdf", fileName: "Oluwaferanmi-Smith-David-Resume.pdf" },
   nav: [
     { id: "top", label: "Home" },
     { id: "about", label: "About" },

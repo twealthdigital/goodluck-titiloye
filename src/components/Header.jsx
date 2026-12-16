@@ -3,6 +3,7 @@ import { site } from "../data/site.js";
 import { useActiveSection, useHeaderState } from "../hooks/useHeaderState.js";
 import Logo from "./Logo.jsx";
 import NavList from "./NavList.jsx";
+import CvButton from "./CvButton.jsx";
 import Button from "./Button.jsx";
 
 const ids = site.nav.map((n) => n.id);
@@ -63,6 +64,8 @@ function Header() {
             </button>
           </div>
           </div>
+
+          <CvButton className="header__cv" />
         </div>
 
         <div className="menu" id="mobile-menu" inert={open ? undefined : ""}>
@@ -83,6 +86,7 @@ function Header() {
           <Button className="btn--block" href={site.cta.href} onClick={close}>
             {site.cta.label}
           </Button>
+          <CvButton className="btn--block menu__cv" onClick={close} />
         </div>
       </header>
       {open && <div className="scrim" onClick={close} aria-hidden="true" />}
