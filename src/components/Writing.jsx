@@ -24,7 +24,7 @@ function parse(url) {
 
 // Shows the live post when X lets it load. Until then (or if it is blocked)
 // a card that opens the post stays visible, so there is always something to tap.
-function Post({ url }) {
+function Post({ url, label, date }) {
   const { handle, id } = parse(url);
   const box = useRef(null);
   const [live, setLive] = useState(false);
@@ -33,7 +33,7 @@ function Post({ url }) {
     let cancelled = false;
     const el = box.current;
     loadX()
-      .then((twttr) => twttr.widgets.createTweet(id, el, { theme: "dark", conversation: "none", dnt: true, align: "center" }))
+      .then((twttr) => cancelled ? null : twttr.widgets.createTweet(id, el.appendChild(document.createElement("div")), { theme: "dark", conversation: "none", dnt: true, align: "center" }))
       .then((node) => { if (!cancelled && node) setLive(true); })
       .catch(() => {});
     return () => { cancelled = true; if (el) el.innerHTML = ""; };
@@ -41,6 +41,7 @@ function Post({ url }) {
 
   return (
     <div className="post">
+      <p className="post__label"><span>{label}</span><time>{date}</time></p>
       <div ref={box} className="post__live" hidden={!live} />
       {!live && (
         <a className="post__card" href={url} target="_blank" rel="noreferrer">
@@ -56,14 +57,14 @@ function Post({ url }) {
 export default function Writing() {
   const { heading, accent, text, posts } = site.writing;
   return (
-    <section id="writing" className="writing" aria-labelledby="writing-heading">
+    <section id="posts" className="writing" aria-labelledby="writing-heading">
       <div className="writing__inner">
         <header className="writing__head">
           <h2 id="writing-heading">{heading} <span>{accent}</span></h2>
           <p>{text}</p>
         </header>
         <ul className="posts">
-          {posts.map((p) => <li key={p.url}><Post url={p.url} /></li>)}
+          {posts.map((p) => <li key={p.url}><Post {...p} /></li>)}
         </ul>
       </div>
     </section>

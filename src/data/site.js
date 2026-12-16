@@ -139,14 +139,14 @@ export const site = {
     ],
   },
   writing: {
-    heading: "I write for the community.",
+    heading: "Posts for the community.",
     accent: "Threads and posts on X.",
     text: "Short posts and threads that explain projects in plain language. Tap a post to read it, reply or share it on X.",
     posts: [
-      { url: "https://x.com/tgoluwaferanmi/status/2034191439937077293" },
-      { url: "https://x.com/tgoluwaferanmi/status/2014726611992445158" },
-      { url: "https://x.com/tgoluwaferanmi/status/2008489747929264161" },
-      { url: "https://x.com/tgoluwaferanmi/status/2011478698705199460" },
+      { label: "Post 01", date: "Mar 2026", url: "https://x.com/tgoluwaferanmi/status/2034191439937077293" },
+      { label: "Post 02", date: "Jan 2026", url: "https://x.com/tgoluwaferanmi/status/2014726611992445158" },
+      { label: "Post 03", date: "Jan 2026", url: "https://x.com/tgoluwaferanmi/status/2011478698705199460" },
+      { label: "Post 04", date: "Jan 2026", url: "https://x.com/tgoluwaferanmi/status/2008489747929264161" },
     ],
   },
   nav: [
@@ -155,6 +155,6 @@ export const site = {
     { id: "experience", label: "Experience" },
     { id: "ventures", label: "Ventures" },
     { id: "milestones", label: "Milestones" },
-    { id: "writing", label: "Writing" },
+    { id: "posts", label: "Posts" },
   ],
 };

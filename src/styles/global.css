@@ -489,16 +489,23 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- Writing ---------- */
-#writing { background: #232226; color: var(--cream); border-bottom: 0; }
+#posts { background: #232226; color: var(--cream); border-bottom: 0; }
 .writing__inner { max-width: var(--maxw); margin-inline: auto; padding: clamp(64px, 9vw, 128px) var(--gutter); }
 .writing__head { display: grid; gap: 24px; margin-bottom: clamp(40px, 6vw, 72px); }
 .writing h2 { margin: 0; font-size: clamp(2.7rem, 7.5vw, 6.5rem); line-height: 0.98; letter-spacing: -0.05em; font-weight: 800; }
 .writing h2 span { display: block; color: var(--orange); }
 .writing__head p { margin: 0; max-width: 46ch; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.5; color: var(--muted-on-dark); }
-.posts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.posts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px 40px; align-items: start; }
 .posts li { min-width: 0; }
+.post__label {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(244, 241, 236, 0.2);
+}
+.post__label span { font-size: 1.1rem; font-weight: 700; }
+.post__label time { color: var(--orange); font-size: 0.95rem; font-weight: 600; }
+.post__live > div { width: 100%; display: flex; justify-content: center; }
+.post__live > div > * { max-width: 100% !important; }
 .post__live { display: flex; justify-content: center; }
-.post__live > * { max-width: 100% !important; }
 .post__card {
   display: grid; gap: 6px; align-content: center; min-height: 180px; padding: 26px;
   border: 1px solid rgba(244, 241, 236, 0.25); border-radius: 22px;
