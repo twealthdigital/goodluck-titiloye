@@ -7,7 +7,6 @@
   --line-on-dark: #2B2825;
   --stub: rgba(0, 0, 0, 0.4);
 
-  --font-nav: "Fredoka Variable", "Bricolage Grotesque Variable", system-ui, sans-serif;
   --font: "Bricolage Grotesque Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --header-h: 68px;
@@ -90,7 +89,7 @@ button { font: inherit; color: inherit; }
 .nav__list { display: flex; align-items: center; gap: 28px; }
 .nav__link {
   position: relative; display: block; padding: 6px 0;
-  font-family: var(--font-nav); font-size: 1.05rem; font-weight: 600; letter-spacing: 0.01em; color: var(--cream);
+  font-size: 0.95rem; font-weight: 500; letter-spacing: -0.005em; color: var(--cream);
   transition: color 0.2s, transform 0.3s var(--ease);
 }
 .nav__link::after {
@@ -99,7 +98,7 @@ button { font: inherit; color: inherit; }
   transition: transform 0.3s var(--ease);
 }
 .nav__link:hover, .nav__link[aria-current="true"] { color: var(--orange); }
-.nav__link[aria-current="true"] { transform: scale(1.14); font-weight: 700; }
+.nav__link[aria-current="true"] { transform: scale(1.14); font-weight: 600; }
 .nav__link:hover::after, .nav__link[aria-current="true"]::after { transform: scaleX(1); }
 
 /* Right side */
