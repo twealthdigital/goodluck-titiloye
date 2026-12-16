@@ -129,7 +129,7 @@ export const site = {
         company: "Victus Global",
         role: "Business Development Manager",
         // No dates yet: add `period: "..."` when known.
-        summary: "I worked as Business Development Manager at Victus Global, a Web3 venture and growth firm that supports digital asset projects with liquidity, market making and growth.",
+        summary: "I worked as Business Development Manager at Victus Global, a venture capital fund focused on digital assets.",
         points: [],
         images: [
           { label: "Victus Global logo", src: "/images/experience/victus-global-logo.webp", kind: "logo" },
