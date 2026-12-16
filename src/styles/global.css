@@ -572,3 +572,48 @@ button { font: inherit; color: inherit; }
   padding-top: 22px; border-top: 1px solid var(--line-on-dark);
   font-size: 0.88rem; color: var(--muted-on-dark);
 }
+
+/* ---------- Milestones ---------- */
+.milestones__inner { max-width: var(--maxw); margin-inline: auto; padding: 0 var(--gutter) clamp(72px, 9vw, 128px); }
+.milestones h2 { margin: 0 0 clamp(40px, 6vw, 72px); font-size: clamp(2.7rem, 7.5vw, 6.5rem); line-height: 0.98; letter-spacing: -0.05em; font-weight: 800; }
+.milestones h2 span { display: block; color: var(--orange); }
+.path { --pin: 48px; list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+.stone { position: relative; padding-left: calc(var(--pin) + 28px); }
+.stone:not(:last-child)::before {
+  content: ""; position: absolute; left: calc(var(--pin) / 2 - 1px); top: 50%; height: calc(100% + 28px);
+  border-left: 2px dashed rgba(0, 0, 0, 0.35);
+}
+.stone::after {
+  content: ""; position: absolute; left: var(--pin); top: 50%; width: 28px;
+  border-top: 2px dashed rgba(0, 0, 0, 0.35);
+}
+.stone__pin {
+  position: absolute; z-index: 1; left: 0; top: 50%; transform: translateY(-50%);
+  width: var(--pin); height: var(--pin); display: grid; place-items: center; border-radius: 50%;
+  background: var(--ink); color: var(--cream); font-size: 0.85rem; font-weight: 700;
+  box-shadow: 0 0 0 6px var(--bg);
+}
+.stone__card {
+  padding: clamp(22px, 3vw, 32px); background: var(--cream);
+  border: 2px solid var(--ink); border-radius: 26px; border-bottom-left-radius: 52px;
+  transition: transform 0.3s var(--ease);
+}
+.stone__card:hover { transform: translateY(-4px); }
+.stone__card > * { margin: 0; }
+.stone__date { color: var(--orange); font-size: 0.9rem; font-weight: 700; }
+.stone__card h3 { margin: 8px 0 10px; font-size: clamp(1.35rem, 2.4vw, 1.9rem); line-height: 1.12; letter-spacing: -0.03em; font-weight: 800; }
+.stone__card h3 + p { line-height: 1.55; color: rgba(0, 0, 0, 0.7); }
+.stone--now .stone__pin { background: var(--orange); color: #000; }
+.stone--now .stone__card { background: var(--ink); color: var(--cream); }
+.stone--now .stone__card h3 + p { color: var(--muted-on-dark); }
+@media (min-width: 900px) {
+  .path { --gap: 64px; }
+  .stone { padding: 0; width: calc(50% - var(--gap)); }
+  .stone:nth-child(even) { margin-left: calc(50% + var(--gap)); }
+  .stone__pin { left: calc(100% + var(--gap) - var(--pin) / 2); }
+  .stone:nth-child(even) .stone__pin { left: calc(0px - var(--gap) - var(--pin) / 2); }
+  .stone:not(:last-child)::before { left: calc(100% + var(--gap) - 1px); }
+  .stone:nth-child(even):not(:last-child)::before { left: calc(0px - var(--gap) - 1px); }
+  .stone::after { left: 100%; width: var(--gap); }
+  .stone:nth-child(even)::after { left: calc(0px - var(--gap)); }
+}

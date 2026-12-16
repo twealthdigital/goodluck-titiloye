@@ -20,9 +20,9 @@ export const site = {
     // Contact links, taken from his resume.
     socials: [
       { icon: "x", label: "X", href: "https://x.com/tgoluwaferanmi" },
-      { icon: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/oluwaferanmi-david-55654b37b" },
-      { icon: "telegram", label: "Telegram", href: "https://t.me/iam_smith02" },
-      { icon: "email", label: "Email", href: "mailto:smithofweb3@gmail.com" },
+      { icon: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/tgoodlucko" },
+      { icon: "telegram", label: "Telegram", href: "https://t.me/tgoluwaferanmi" },
+      { icon: "email", label: "Email", href: "mailto:titiloyegoluwaferanmi@gmail.com" },
       { icon: "phone", label: "Call 0915 993 4185", href: "tel:+2349159934185" },
       { icon: "whatsapp", label: "WhatsApp 0915 993 4185", href: "https://wa.me/2349159934185" },
     ],
@@ -162,11 +162,23 @@ export const site = {
       },
     ],
   },
+  milestones: {
+    heading: "How I got here.",
+    accent: "One step at a time.",
+    // Dates from his resume. Add a new object to show a new milestone.
+    items: [
+      { date: "January 2024", title: "Started law school", text: "Began a Bachelor of Law (LLB) at Wesley University, Ondo State." },
+      { date: "June 2025", title: "Entered Web3 as an ambassador", text: "Joined Zivoe, Quranium and SkyTrade, creating content and growing their communities." },
+      { date: "July 2025", title: "Stepped into business development", text: "Took on Business Development at Pard Wallet, Outreach Manager at CryptoAuto and an ambassador role with Arbitrum." },
+      { date: "The results so far", title: "10+ projects supported", text: "Helped bring in 5,000+ new users, lift engagement by 200%+ and form strategic partnerships across the ecosystem." },
+      { date: "Now", title: "Building Orboltlabs", text: "Founder of Orboltlabs, an AI-powered execution layer for Solana." },
+    ],
+  },
   footer: {
     heading: "Got something in Web3?",
     accent: "Let’s build it.",
     text: "Partnerships, growth, go-to-market or a venture you want to talk through. My inbox is open.",
-    button: { label: "Message me on Telegram", href: "https://t.me/iam_smith02" },
+    button: { label: "Message me on Telegram", href: "https://t.me/tgoluwaferanmi" },
   },
   writing: {
     heading: "Posts for the community.",
