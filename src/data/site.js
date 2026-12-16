@@ -13,9 +13,9 @@ export const site = {
     action: { label: "View ventures", href: "#ventures" },
     // Figures from his resume.
     stats: [
-      { value: 10, suffix: "+", label: "Blockchain projects supported" },
-      { value: 5000, suffix: "+", label: "New users acquired" },
-      { value: 200, suffix: "%+", label: "Engagement increase" },
+      { value: 10, suffix: "+", label: "Blockchain\nprojects supported" },
+      { value: 5000, suffix: "+", label: "New users\nacquired" },
+      { value: 200, suffix: "%+", label: "Engagement\nincrease" },
     ],
     // Contact links, taken from his resume.
     socials: [
