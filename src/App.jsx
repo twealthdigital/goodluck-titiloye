@@ -2,12 +2,13 @@ import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
 import Experience from "./components/Experience.jsx";
+import Ventures from "./components/Ventures.jsx";
 import Writing from "./components/Writing.jsx";
+import Footer from "./components/Footer.jsx";
 
 // Temporary stand-ins so scroll behaviour and active links can be tested.
 // Replace with real sections as they are built.
-const stubsBefore = ["ventures", "milestones"];
-const stubsAfter = ["contact"];
+const stubs = ["milestones"];
 
 function Stub({ id }) {
   return (
@@ -25,10 +26,11 @@ export default function App() {
         <Hero />
         <About />
         <Experience />
-        {stubsBefore.map((id) => <Stub key={id} id={id} />)}
+        <Ventures />
+        {stubs.map((id) => <Stub key={id} id={id} />)}
         <Writing />
-        {stubsAfter.map((id) => <Stub key={id} id={id} />)}
       </main>
+      <Footer />
     </>
   );
 }

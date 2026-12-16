@@ -138,6 +138,36 @@ export const site = {
       },
     ],
   },
+  ventures: {
+    heading: "What I’m building.",
+    accent: "Founded by me.",
+    // Add another object to `items` to show a new venture.
+    items: [
+      {
+        name: "Orboltlabs",
+        role: "Founder",
+        tagline: "AI-powered execution layer for Solana.",
+        text: "Orboltlabs lets AI assistants act on Solana through structured MCP tools. Its first application is a launchpad for creating and managing Solana tokens through conversation, non-custodial and with wallet approval on every state-changing action.",
+        website: "https://orboltlabs.vercel.app/",
+        links: [
+          { label: "X", href: "https://x.com/orboltlabs" },
+          { label: "Telegram", href: "https://t.me/orboltlabsannouncement" },
+        ],
+        // Statuses as listed on orboltlabs.vercel.app
+        milestones: [
+          { status: "Live", text: "Transaction tracking on Solana" },
+          { status: "Designed", text: "Token creation, deployment and adding liquidity" },
+          { status: "Roadmap", text: "Liquidity management, token management and post-launch operations" },
+        ],
+      },
+    ],
+  },
+  footer: {
+    heading: "Got something in Web3?",
+    accent: "Let’s build it.",
+    text: "Partnerships, growth, go-to-market or a venture you want to talk through. My inbox is open.",
+    button: { label: "Message me on Telegram", href: "https://t.me/iam_smith02" },
+  },
   writing: {
     heading: "Posts for the community.",
     accent: "Threads and posts on X.",
