@@ -36,9 +36,10 @@ function Header() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className={cls}>
-        <div className="header__bar">
+        <div className="header__row">
           <Logo name={site.name} />
 
+          <div className="header__bar">
           <nav className="nav" aria-label="Primary">
             <ul className="nav__list">
               {site.nav.map((item) => (
@@ -70,6 +71,7 @@ function Header() {
               <span className="burger__line" />
               <span className="burger__line" />
             </button>
+          </div>
           </div>
         </div>
 
