@@ -15,11 +15,6 @@
   --maxw: 1240px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
-:root[data-theme="dark"] {
-  --bg: #121110;
-  --stub: rgba(233, 228, 222, 0.4);
-  color-scheme: dark;
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -40,7 +35,6 @@ body {
   text-rendering: optimizeLegibility;
   transition: background-color 0.3s;
 }
-:root[data-theme="dark"] body { color: var(--bg); }
 
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; margin: 0; padding: 0; }

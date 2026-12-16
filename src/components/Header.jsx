@@ -2,7 +2,6 @@ import { memo, useCallback, useEffect, useState } from "react";
 import { site } from "../data/site.js";
 import { useActiveSection, useHeaderState } from "../hooks/useHeaderState.js";
 import Logo from "./Logo.jsx";
-import ThemeToggle from "./ThemeToggle.jsx";
 
 const ids = site.nav.map((n) => n.id);
 
@@ -57,7 +56,6 @@ function Header() {
           </nav>
 
           <div className="header__actions">
-            <ThemeToggle />
             <a className="btn header__cta" href={site.cta.href}>
               {site.cta.label}
             </a>
