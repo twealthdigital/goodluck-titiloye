@@ -277,3 +277,4 @@ button { font: inherit; color: inherit; }
 #about { background: #232226; color: var(--cream); border-bottom: 0; }
 
 .hero h1 span, .hero__glass strong { color: var(--orange); }
+.hero__accent { color: var(--orange); font-weight: 700; white-space: nowrap; }

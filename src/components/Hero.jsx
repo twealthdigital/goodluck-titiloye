@@ -21,7 +21,9 @@ export default function Hero() {
       </div>
 
       <div className="hero__about">
-        <p>{intro}</p>
+        <p>
+          {intro.split(/(go-to-market)/).map((part, i) => (i % 2 ? <span key={i} className="hero__accent">{part}</span> : part))}
+        </p>
       </div>
 
       <div className="hero__actions">
