@@ -2,6 +2,7 @@ import { memo, useCallback, useEffect, useState } from "react";
 import { site } from "../data/site.js";
 import { useActiveSection, useHeaderState } from "../hooks/useHeaderState.js";
 import Logo from "./Logo.jsx";
+import Button from "./Button.jsx";
 
 const ids = site.nav.map((n) => n.id);
 
@@ -57,9 +58,9 @@ function Header() {
           </nav>
 
           <div className="header__actions">
-            <a className="btn header__cta" href={site.cta.href}>
+            <Button className="header__cta" href={site.cta.href}>
               {site.cta.label}
-            </a>
+            </Button>
             <button
               type="button"
               className="icon-btn burger"
@@ -90,9 +91,9 @@ function Header() {
               </li>
             ))}
           </ul>
-          <a className="btn btn--block" href={site.cta.href} onClick={close}>
+          <Button className="btn--block" href={site.cta.href} onClick={close}>
             {site.cta.label}
-          </a>
+          </Button>
         </div>
       </header>
       {open && <div className="scrim" onClick={close} aria-hidden="true" />}

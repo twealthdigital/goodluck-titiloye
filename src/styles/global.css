@@ -112,15 +112,34 @@ button { font: inherit; color: inherit; }
 .icon-btn:hover { border-color: var(--orange); color: var(--orange); }
 
 .btn {
+  position: relative; overflow: hidden; isolation: isolate;
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; padding: 10px 22px;
   font-weight: 700; font-size: 0.9rem; letter-spacing: -0.01em;
   background: var(--cream); color: var(--ink);
   border: 0; border-radius: 999px; cursor: pointer;
-  transition: background-color 0.2s, transform 0.15s var(--ease);
+  transition: color 0.3s var(--ease), transform 0.15s var(--ease);
 }
-.btn:hover { background: var(--orange); }
+/* orange wave sweeping in from the left */
+.btn::before {
+  content: ""; position: absolute; z-index: -1;
+  top: 0; bottom: 0; left: -15%; width: 130%;
+  background: var(--orange);
+  transform: translateX(-110%) skewX(-18deg);
+  transition: transform 0.45s var(--ease);
+}
+.btn:hover::before, .btn:focus-visible::before { transform: translateX(0) skewX(-18deg); }
+.btn:hover, .btn:focus-visible { color: #fff; }
 .btn:active { transform: scale(0.97); }
+
+/* call icon slides in and pushes the label over; content stays centered */
+.btn__icon {
+  display: inline-grid; place-items: center; flex: none;
+  width: 0; margin-right: 0; opacity: 0; overflow: hidden;
+  transform: translateX(-14px);
+  transition: width 0.35s var(--ease), margin-right 0.35s var(--ease), opacity 0.25s, transform 0.4s var(--ease);
+}
+.btn:hover .btn__icon, .btn:focus-visible .btn__icon { width: 18px; margin-right: 8px; opacity: 1; transform: none; }
 .btn--block { width: 100%; min-height: 52px; font-size: 1rem; }
 .header__cta { display: none; }
 
