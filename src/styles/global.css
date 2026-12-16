@@ -368,3 +368,11 @@ button { font: inherit; color: inherit; }
   .header.is-on-dark .header__bar { color: #fff; }
   .header.is-open .header__bar { color: var(--orange); }
 }
+
+/* Phones and tablets: the glass card hangs below the portrait, and the two hero buttons stay on one row */
+@media (max-width: 899px) {
+  .hero__media { margin-bottom: 56px; }
+  .hero__glass { bottom: -56px; }
+  .hero__actions { flex-wrap: nowrap; justify-self: stretch; max-width: 440px; gap: 10px; }
+  .hero__actions .btn { flex: 1 1 0; min-width: 0; padding-inline: 8px; white-space: nowrap; font-size: clamp(0.78rem, 3.8vw, 0.9rem); }
+}
