@@ -50,7 +50,7 @@ export default function Experience() {
                   </ul>
                 )}
                 <div className="role__images">
-                  {r.images.map((img) => <ImageSlot key={img.label} image={img} company={r.company} />)}
+                  {r.images.filter((img) => img.src).map((img) => <ImageSlot key={img.label} image={img} company={r.company} />)}
                 </div>
               </div>
             </li>
