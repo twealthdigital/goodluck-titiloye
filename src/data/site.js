@@ -19,7 +19,7 @@ export const site = {
     ],
     // Contact links, taken from his resume.
     socials: [
-      { icon: "x", label: "X", href: "https://x.com/iam_smith02" },
+      { icon: "x", label: "X", href: "https://x.com/tgoluwaferanmi" },
       { icon: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/oluwaferanmi-david-55654b37b" },
       { icon: "telegram", label: "Telegram", href: "https://t.me/iam_smith02" },
       { icon: "email", label: "Email", href: "mailto:smithofweb3@gmail.com" },
