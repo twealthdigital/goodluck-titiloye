@@ -27,6 +27,16 @@ export const site = {
       { icon: "whatsapp", label: "WhatsApp 0915 993 4185", href: "https://wa.me/2349159934185" },
     ],
   },
+  about: {
+    heading: "I build Web3 ventures.",
+    accent: "Then I grow them.",
+    text: "I’m Goodluck, a founder and growth operator. Right now I’m building Orboltlabs, an AI execution layer for Solana powered by our own agentic AI.",
+    focus: [
+      { title: "Business development", text: "Opening the right doors and turning them into real opportunities." },
+      { title: "Partnerships", text: "Bringing projects together so both sides grow." },
+      { title: "Go-to-market", text: "Taking a product from built to used." },
+    ],
+  },
   nav: [
     { id: "top", label: "Home" },
     { id: "about", label: "About" },

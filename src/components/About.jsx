@@ -1,0 +1,25 @@
+import { site } from "../data/site.js";
+import Button from "./Button.jsx";
+
+export default function About() {
+  const { heading, accent, text, focus } = site.about;
+  return (
+    <section id="about" className="about" aria-labelledby="about-heading">
+      <div className="about__inner">
+        <h2 id="about-heading">{heading} <span>{accent}</span></h2>
+        <div className="about__body">
+          <p>{text}</p>
+          <Button href={site.cta.href}>{site.cta.label}</Button>
+        </div>
+        <ul className="about__focus">
+          {focus.map((f) => (
+            <li key={f.title}>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
