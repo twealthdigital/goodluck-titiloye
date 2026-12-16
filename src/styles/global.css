@@ -69,7 +69,7 @@ button { font: inherit; color: inherit; }
 .header.is-scrolled::before { opacity: 1; }
 
 .header__row {
-  position: relative; z-index: 2;
+  position: relative;
   max-width: var(--maxw); margin-inline: auto;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   pointer-events: none;
@@ -113,7 +113,7 @@ button { font: inherit; color: inherit; }
 .nav__link[aria-current="true"] { transform: scale(1.14); font-weight: 600; }
 
 /* Right side */
-.header__actions { display: flex; align-items: center; gap: 8px;  }
+.header__actions { position: relative; z-index: 4; display: flex; align-items: center; gap: 8px;  }
 
 .icon-btn {
   width: 44px; height: 44px; display: grid; place-content: center; flex: none; cursor: pointer;
@@ -180,16 +180,29 @@ button { font: inherit; color: inherit; }
 /* Mobile menu: side panel that slides in from the right and covers 80% of the screen */
 .menu {
   pointer-events: auto;
-  position: fixed; top: 0; right: 0; bottom: 0; z-index: 1;
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 3;
   width: 80vw; max-width: none; margin: 0;
   background: var(--ink); color: var(--cream);
   border-left: 1px solid var(--line-on-dark); border-radius: 28px 0 0 28px;
-  /* top padding clears the burger row that stays visible above the panel */
-  padding: calc(var(--top-offset, 14px) + var(--header-h) + 16px) 22px calc(22px + env(safe-area-inset-bottom, 0px));
-  overflow-y: auto; overscroll-behavior: contain;
+  overflow: hidden;
   visibility: hidden; transform: translateX(100%);
   transition: transform 0.4s var(--ease), visibility 0s 0.4s;
 }
+/* scrolling content sits below the burger row; the ghost logo sits in that row */
+.menu__body {
+  height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  padding: calc(var(--top-offset, 14px) + var(--header-h) + 16px) 22px calc(22px + env(safe-area-inset-bottom, 0px));
+}
+.menu__ghost {
+  position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; overflow: hidden;
+  top: var(--top-offset, 14px); height: var(--header-h);
+  display: flex; align-items: center;
+  transition: height 0.3s var(--ease);
+}
+.header.is-scrolled .menu__ghost { height: var(--header-h-compact); }
+/* same x as the real logo (header side padding), measured from the panel's left edge (20vw) */
+.logo--ghost { margin-left: calc(max(var(--gutter), env(safe-area-inset-left, 0px)) - 20vw); }
+.logo--ghost .logo__first { color: #fff; }
 .is-open .menu { visibility: visible; transform: none; transition-delay: 0s; }
 .menu__list { margin-bottom: 18px; }
 .menu__link {

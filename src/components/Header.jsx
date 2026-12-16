@@ -69,6 +69,14 @@ function Header() {
         </div>
 
         <div className="menu" id="mobile-menu" inert={open ? undefined : ""}>
+          {/* white copy of the logo, clipped to the panel so the part over the black shows white */}
+          <div className="menu__ghost" aria-hidden="true">
+            <span className="logo logo--ghost">
+              <span className="logo__first">{site.name.split(" ")[0]}</span>{" "}
+              <span className="logo__last">{site.name.split(" ").slice(1).join(" ")}</span>
+            </span>
+          </div>
+          <div className="menu__body">
           <ul className="menu__list">
             {site.nav.map((item) => (
               <li key={item.id}>
@@ -86,6 +94,7 @@ function Header() {
           <Button className="btn--block" href={site.cta.href} onClick={close}>
             {site.cta.label}
           </Button>
+          </div>
         </div>
       </header>
       {open && <div className="scrim" onClick={close} aria-hidden="true" />}
