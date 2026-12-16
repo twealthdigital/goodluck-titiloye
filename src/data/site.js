@@ -56,8 +56,8 @@ export const site = {
           "Built and manage the strategic relationships that raise Pard Wallet’s visibility across the Web3 and DeFi space.",
         ],
         images: [
-          { label: "Partnership announcements", src: null },
-          { label: "Campaign results", src: null },
+          { label: "Pard Wallet logo", src: "/images/experience/pard-wallet-logo.webp", kind: "logo" },
+          { label: "Pard Wallet on X", src: null },
         ],
       },
       {
@@ -146,6 +146,7 @@ export const site = {
       { url: "https://x.com/tgoluwaferanmi/status/2034191439937077293" },
       { url: "https://x.com/tgoluwaferanmi/status/2014726611992445158" },
       { url: "https://x.com/tgoluwaferanmi/status/2008489747929264161" },
+      { url: "https://x.com/tgoluwaferanmi/status/2011478698705199460" },
     ],
   },
   nav: [
