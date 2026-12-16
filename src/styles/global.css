@@ -55,12 +55,12 @@ button { font: inherit; color: inherit; }
   pointer-events: none;
 }
 
-/* clear frosted glass behind the header: blur only, no tint, soft top and bottom edges */
+/* clear frosted glass behind the header: blur only, no tint, reaches the very top, soft bottom edge */
 .header::before {
   content: ""; position: absolute; inset: 0 0 -22px 0;
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 68%, transparent);
-          mask-image: linear-gradient(transparent, #000 22%, #000 68%, transparent);
+  -webkit-mask-image: linear-gradient(#000 68%, transparent);
+          mask-image: linear-gradient(#000 68%, transparent);
   opacity: 0; transition: opacity 0.3s;
 }
 .header.is-scrolled::before { opacity: 1; }
