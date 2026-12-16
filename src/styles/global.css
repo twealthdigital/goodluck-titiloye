@@ -316,3 +316,12 @@ button { font: inherit; color: inherit; }
 @media (min-width: 900px) {
   .hero__stats { flex-wrap: nowrap; gap: 28px; margin-left: 110px; }
 }
+
+/* counter labels stay on one line */
+.hero__stats dt { white-space: nowrap; font-size: 0.9rem; }
+@media (min-width: 900px) {
+  .hero__stats { margin-left: 100px; padding-right: 16px; }
+}
+@media (min-width: 900px) and (max-width: 1279px) {
+  .hero__stats { flex-wrap: wrap; }
+}
