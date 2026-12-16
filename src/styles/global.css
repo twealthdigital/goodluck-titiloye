@@ -16,7 +16,7 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 100px; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) {
@@ -177,19 +177,20 @@ button { font: inherit; color: inherit; }
 .is-open .burger__line:nth-child(1) { transform: translateY(4.25px) rotate(45deg); }
 .is-open .burger__line:nth-child(2) { transform: translateY(-4.25px) rotate(-45deg); }
 
-/* Mobile menu panel */
+/* Mobile menu: side panel that slides in from the right and covers 80% of the screen */
 .menu {
   pointer-events: auto;
-  position: relative; z-index: 1;
-  max-width: var(--maxw); margin: 8px auto 0;
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 1;
+  width: 80vw; max-width: none; margin: 0;
   background: var(--ink); color: var(--cream);
-  border: 1px solid var(--line-on-dark); border-radius: 28px;
-  padding: 8px 22px 22px;
-  max-height: calc(100svh - var(--header-h) - 40px); overflow-y: auto;
-  visibility: hidden; opacity: 0; transform: translateY(-10px) scale(0.98); transform-origin: top center;
-  transition: transform 0.35s var(--ease), opacity 0.25s, visibility 0s 0.35s;
+  border-left: 1px solid var(--line-on-dark); border-radius: 28px 0 0 28px;
+  /* top padding clears the burger row that stays visible above the panel */
+  padding: calc(var(--top-offset, 14px) + var(--header-h) + 16px) 22px calc(22px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto; overscroll-behavior: contain;
+  visibility: hidden; transform: translateX(100%);
+  transition: transform 0.4s var(--ease), visibility 0s 0.4s;
 }
-.is-open .menu { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.is-open .menu { visibility: visible; transform: none; transition-delay: 0s; }
 .menu__list { margin-bottom: 18px; }
 .menu__link {
   display: flex; align-items: center; justify-content: space-between;
@@ -203,7 +204,8 @@ button { font: inherit; color: inherit; }
 .menu__link:hover, .menu__link[aria-current="true"] { color: var(--orange); }
 .menu__link[aria-current="true"]::after { background: var(--orange); }
 
-.scrim { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.35); }
+.scrim { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.45); animation: scrim-in 0.3s ease both; }
+@keyframes scrim-in { from { opacity: 0; } }
 
 /* Small phones */
 @media (max-width: 420px) {
@@ -347,7 +349,6 @@ button { font: inherit; color: inherit; }
   :root { --top-offset: calc(env(safe-area-inset-top, 0px) + 14px); }
   .header { padding-top: var(--top-offset); }
   .hero { padding-top: calc(var(--top-offset) + 96px); }
-  .menu { max-height: calc(100svh - var(--header-h) - var(--top-offset) - 26px); }
 }
 /* screen width/height >= 0.52 (taller than 1.92:1 is a modern notched phone, so this is the older flat ones) */
 @media (max-width: 767px) and (max-device-width: 767px) and (min-device-aspect-ratio: 52/100) {
