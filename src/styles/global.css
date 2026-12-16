@@ -170,8 +170,8 @@ button { font: inherit; color: inherit; }
   .nav { display: block; }
   .header__cta { display: inline-flex; }
   .burger, .menu, .scrim { display: none; }
-  .header__row { display: grid; grid-template-columns: 1fr auto 1fr; }
-  .header__bar { justify-self: center; gap: 110px; padding-inline: 40px 12px; }
+  .header__row { display: grid; grid-template-columns: max(calc(50% - 367px), 200px) 1fr; }
+  .header__bar { justify-content: space-between; gap: 40px; padding-inline: 40px 12px; }
 }
 
 /* Temporary stubs */
