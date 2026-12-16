@@ -88,7 +88,9 @@ button { font: inherit; color: inherit; }
 
 /* Logo: plain name, sits outside the pill */
 .logo { display: inline-block; font-weight: 800; font-size: 1.4rem; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
-.logo__first { color: var(--ink); }
+.logo__first { color: var(--ink); transition: color 0.25s; }
+/* on any dark background, "Goodluck" is always white */
+.logo--on-dark .logo__first { color: #fff; }
 .logo__last { color: var(--orange); }
 
 /* Desktop nav */

@@ -34,3 +34,38 @@ export function useActiveSection(ids) {
 
   return active;
 }
+
+/**
+ * True while the element (e.g. the logo) sits over a dark section.
+ * Dark sections are #about or anything marked data-surface="dark".
+ */
+export function useOverDark(ref, selector = "#about, [data-surface='dark']") {
+  const [onDark, setOnDark] = useState(false);
+
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const y = r.top + r.height / 2;
+      const dark = [...document.querySelectorAll(selector)].some((s) => {
+        const b = s.getBoundingClientRect();
+        return y >= b.top && y <= b.bottom;
+      });
+      setOnDark(dark);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [ref, selector]);
+
+  return onDark;
+}
