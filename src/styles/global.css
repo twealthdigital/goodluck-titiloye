@@ -275,3 +275,5 @@ button { font: inherit; color: inherit; }
 
 /* About: the colour of his blazer */
 #about { background: #232226; color: var(--cream); border-bottom: 0; }
+
+.hero h1 span, .hero__glass strong { color: var(--orange); }
