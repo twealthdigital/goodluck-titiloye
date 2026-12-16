@@ -296,3 +296,7 @@ button { font: inherit; color: inherit; }
 .hero__socials svg { stroke: currentColor; stroke-width: 2.5%; }
 .hero__socials svg[fill="none"] { stroke-width: 2.8; }
 .hero__socials a:hover, .hero__socials a:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--orange); }
+
+/* reversed: solid first, transparent with a thin outline on hover */
+.hero__socials a { border-width: 1.5px; background: var(--ink); border-color: var(--ink); color: var(--orange); }
+.hero__socials a:hover, .hero__socials a:focus-visible { background: transparent; border-color: var(--ink); color: var(--ink); }
