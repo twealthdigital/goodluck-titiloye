@@ -40,8 +40,8 @@ export const site = {
   },
   experience: {
     heading: "Where I’ve been working.",
-    accent: "Five Web3 teams.",
-    text: "Business development and ambassador roles, all remote and all current. Each one is about getting a project in front of the right people and keeping them engaged.",
+    accent: "Six Web3 teams.",
+    text: "Business development and ambassador roles at Web3 teams. Each one is about getting a project in front of the right people and keeping them engaged.",
     // Taken from his resume. Image slots: set `src` (e.g. "/images/experience/pard-wallet-1.webp") to replace a placeholder.
     roles: [
       {
@@ -122,6 +122,18 @@ export const site = {
         images: [
           { label: "SkyTrade logo", src: "/images/experience/skytrade-logo.webp", kind: "logo" },
           { label: "SkyTrade on X", src: "/images/experience/skytrade-profile.webp", kind: "screenshot" },
+        ],
+      },
+      {
+        id: "victus-global",
+        company: "Victus Global",
+        role: "Business Development Manager",
+        // No dates yet: add `period: "..."` when known.
+        summary: "I worked as Business Development Manager at Victus Global, a Web3 venture and growth firm that supports digital asset projects with liquidity, market making and growth.",
+        points: [],
+        images: [
+          { label: "Victus Global logo", src: "/images/experience/victus-global-logo.webp", kind: "logo" },
+          { label: "Victus Global on X", src: null },
         ],
       },
     ],

@@ -40,13 +40,15 @@ export default function Experience() {
               <div className="role__meta">
                 <h3 id={`${r.id}-name`}>{r.company}</h3>
                 <p className="role__title">{r.role}</p>
-                <p className="role__period"><span className="role__dot" aria-hidden="true" />{r.period} · Remote</p>
+                {r.period && <p className="role__period"><span className="role__dot" aria-hidden="true" />{r.period} · Remote</p>}
               </div>
               <div className="role__body">
                 <p className="role__summary">{r.summary}</p>
-                <ul className="role__points">
-                  {r.points.map((p) => <li key={p}>{p}</li>)}
-                </ul>
+                {r.points.length > 0 && (
+                  <ul className="role__points">
+                    {r.points.map((p) => <li key={p}>{p}</li>)}
+                  </ul>
+                )}
                 <div className="role__images">
                   {r.images.map((img) => <ImageSlot key={img.label} image={img} company={r.company} />)}
                 </div>
