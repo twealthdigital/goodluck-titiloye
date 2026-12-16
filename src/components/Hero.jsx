@@ -36,11 +36,16 @@ export default function Hero() {
       </div>
 
       <ul className="hero__socials" aria-label="Social links">
-        {socials.map((s) => (
-          <li key={s.label}>
-            <a href={s.href} {...(s.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}>{s.label}</a>
-          </li>
-        ))}
+        {socials.map((s) => {
+          const Icon = icons[s.icon];
+          return (
+            <li key={s.icon}>
+              <a href={s.href} aria-label={s.label} title={s.label} {...(s.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}>
+                <Icon aria-hidden="true" />
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

@@ -246,9 +246,6 @@ button { font: inherit; color: inherit; }
 .hero__glass p { margin: 0; font-size: 0.92rem; line-height: 1.45; }
 .hero__about { grid-area: about; max-width: 44ch; }
 .hero__about p { margin: 0; font-size: 1.15rem; line-height: 1.6; }
-.hero__socials { grid-area: socials; display: flex; flex-wrap: wrap; gap: 12px 26px; }
-.hero__socials a { font-weight: 700; border-bottom: 2px solid var(--orange); }
-.hero__socials a:hover { color: var(--orange); }
 .hero__actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: 12px; }
 .hero__actions .btn { min-width: 200px; }
 .hero__actions .btn { min-height: 54px; padding-inline: 30px; }
@@ -257,16 +254,15 @@ button { font: inherit; color: inherit; }
 @media (min-width: 900px) {
   .hero {
     height: 100svh; min-height: 640px; padding: 100px 0 0;
-    grid-template-areas: "media ." "media title" "media about" "media actions" "media socials" "media .";
+    grid-template-areas: "media ." "media title" "media about" "media actions" "media .";
     /* column hugs the portrait so the text sits close to him */
     grid-template-columns: min(52%, calc((100svh - 100px) * 1.04)) minmax(0, 1fr);
-    grid-template-rows: 0.4fr auto auto auto auto 1.6fr;
+    grid-template-rows: 0.4fr auto auto auto 1.6fr;
     gap: 0;
   }
-  .hero__title, .hero__about, .hero__actions, .hero__socials { padding-right: var(--gutter); }
+  .hero__title, .hero__about, .hero__actions { padding-right: 112px; }
   .hero__about { margin-top: 36px; max-width: 52ch; }
   .hero__actions { margin-top: 36px; gap: 14px; }
-  .hero__socials { justify-self: start; margin: 36px 0 0 12px; }
   .hero__media { align-self: stretch; min-height: 0; }
   .hero__media img { position: absolute; bottom: 0; left: 0; height: 100%; object-fit: contain; object-position: left bottom; }
   .hero__glass { right: -88px; bottom: 10px; }
@@ -282,3 +278,15 @@ button { font: inherit; color: inherit; }
 .hero { position: relative; z-index: 1; background: var(--bg); border-bottom-right-radius: clamp(40px, 6vw, 96px); }
 #about { margin-top: -96px; padding-top: 96px; }
 .hero__actions .btn:not(.cv) { background: var(--bg); }
+
+/* social icons: outlined circles */
+.hero__socials { grid-area: socials; display: flex; flex-wrap: wrap; gap: 14px; }
+.hero__socials a {
+  display: grid; place-items: center; width: 52px; height: 52px; font-size: 1.3rem;
+  color: var(--ink); background: transparent; border: 1.5px solid var(--ink); border-radius: 50%;
+  transition: color 0.2s, border-color 0.2s, transform 0.3s var(--ease);
+}
+.hero__socials a:hover { color: var(--orange); border-color: var(--orange); transform: scale(1.08); }
+@media (min-width: 900px) {
+  .hero__socials { grid-area: auto; position: absolute; right: clamp(24px, 4vw, 80px); top: calc(50% + 40px); transform: translateY(-50%); flex-direction: column; flex-wrap: nowrap; gap: 16px; }
+}
