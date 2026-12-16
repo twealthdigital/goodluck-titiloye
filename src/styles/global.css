@@ -313,3 +313,7 @@ button { font: inherit; color: inherit; }
 /* slim outlined numbers; painting the fill over the stroke hides the font's inner overlaps */
 .hero__stats dd { color: var(--bg); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; letter-spacing: -0.02em; }
 .hero__stats dd span { color: var(--orange); -webkit-text-stroke: 0; }
+
+/* regular weight, fine solid outline */
+.hero__stats dd { font-weight: 400; -webkit-text-stroke-width: 2px; }
+.hero__stats dt { font-weight: 400; }
