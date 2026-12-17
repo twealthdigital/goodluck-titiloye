@@ -744,10 +744,10 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .menu__body > * { flex-shrink: 0; }
 .menu__socials { margin-top: auto; padding-top: 32px; }
 .menu__socials p { margin: 0 0 12px; font-size: 0.75rem; font-weight: 500; color: var(--muted-on-dark); }
-.menu__socials ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+.menu__socials ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 32px)); gap: 6px; }
 .menu__socials a {
-  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
-  border: 1px solid var(--line-on-dark); font-size: 0.95rem; color: var(--cream);
+  display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid var(--line-on-dark); font-size: 0.85rem; color: var(--cream);
   transition: color 0.2s, border-color 0.2s;
 }
 .menu__socials a:hover, .menu__socials a:focus-visible, .menu__socials a:active { color: var(--orange); border-color: var(--orange); }
