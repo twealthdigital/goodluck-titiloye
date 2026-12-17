@@ -657,3 +657,16 @@ html:has(.loader) { overflow: hidden; }
 .loader__name span:last-child { color: var(--orange); animation-delay: 0.6s; }
 @keyframes loader-smash { from { transform: translateX(100vw); } }
 @keyframes loader-up { to { transform: translateY(-100%); visibility: hidden; } }
+
+/* Slimmer header below desktop */
+@media (max-width: 1099px) {
+  :root { --header-h: 48px; --header-h-compact: 44px; --top-offset: calc(env(safe-area-inset-top, 0px) + 4px); }
+  .header { padding-top: var(--top-offset); }
+  .header::before { height: calc(100% + 4px); }
+}
+@media (max-width: 767px) {
+  .hero { padding-top: calc(var(--top-offset) + 80px); }
+}
+@media (max-width: 767px) and (max-device-width: 767px) and (min-device-aspect-ratio: 52/100) {
+  :root { --top-offset: max(14px, calc(env(safe-area-inset-top, 0px) + 4px)); }
+}
