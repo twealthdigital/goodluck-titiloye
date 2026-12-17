@@ -582,6 +582,22 @@ button { font: inherit; color: inherit; }
 .venture__stages span { color: var(--orange); font-size: 0.85rem; font-weight: 700; }
 .venture__stages p { margin: 6px 0 0; font-size: 1.05rem; font-weight: 600; line-height: 1.4; }
 @media (min-width: 900px) { .venture { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: 56px; } }
+.venture__vision { max-width: 52ch; font-size: 1rem; line-height: 1.6; color: var(--cream); }
+.venture__stages small { display: block; margin-top: 4px; font-size: 0.92rem; line-height: 1.45; font-weight: 400; color: var(--muted-on-dark); }
+.venture__flowwrap { grid-column: 1 / -1; display: grid; gap: 14px; }
+.venture__flowlabel { margin: 0; color: var(--orange); font-size: 0.85rem; font-weight: 700; }
+.venture__flow { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.venture__flow li {
+  position: relative; padding: 16px 18px; border: 1px solid var(--line-on-dark); border-radius: 18px; background: #121113;
+  font-size: 1rem; font-weight: 600; line-height: 1.3; text-align: center;
+}
+.venture__flow li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -22px; width: 22px; margin-left: -11px; text-align: center; color: var(--orange); font-weight: 700; }
+.venture__flow li:last-child { border-color: var(--orange); }
+@media (min-width: 900px) {
+  .venture__flow { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
+  .venture__flow li { display: grid; place-items: center; min-height: 84px; }
+  .venture__flow li:not(:last-child)::after { content: "→"; left: auto; right: -28px; bottom: auto; top: 50%; margin: -12px 0 0; width: 28px; }
+}
 
 /* ---------- Footer ---------- */
 .footer { background: var(--ink); color: var(--cream); overflow: hidden; }

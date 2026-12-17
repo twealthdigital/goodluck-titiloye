@@ -14,6 +14,7 @@ export default function Ventures() {
               <h3>{v.name}</h3>
               <p className="venture__tagline">{v.tagline}</p>
               <p className="venture__text">{v.text}</p>
+              {v.vision && <p className="venture__vision">{v.vision}</p>}
               <div className="venture__actions">
                 <Button href={v.website} target="_blank" rel="noreferrer" icon={false}>Visit website</Button>
                 {v.links.map((l) => (
@@ -21,14 +22,23 @@ export default function Ventures() {
                 ))}
               </div>
             </div>
-            <ul className="venture__stages">
+            <ul className="venture__stages" aria-label={`${v.name} capabilities`}>
               {v.milestones.map((m) => (
-                <li key={m.status}>
+                <li key={m.title}>
                   <span>{m.status}</span>
-                  <p>{m.text}</p>
+                  <p>{m.title}</p>
+                  <small>{m.text}</small>
                 </li>
               ))}
             </ul>
+            {v.flow && (
+              <div className="venture__flowwrap">
+                <p className="venture__flowlabel">How it works</p>
+                <ol className="venture__flow">
+                  {v.flow.map((step) => <li key={step}>{step}</li>)}
+                </ol>
+              </div>
+            )}
           </article>
         ))}
       </div>
