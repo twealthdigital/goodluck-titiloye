@@ -329,6 +329,10 @@ button { font: inherit; color: inherit; }
 
 /* rounded bottom-right corner, with the About colour showing behind it */
 .hero { position: relative; z-index: 2; background: var(--bg); border-bottom-right-radius: clamp(40px, 6vw, 96px); }
+/* Phones and tablets (centred portrait): a smaller curve, on both bottom corners */
+@media (max-width: 899px) {
+  .hero { border-bottom-left-radius: clamp(20px, 5vw, 32px); border-bottom-right-radius: clamp(20px, 5vw, 32px); }
+}
 #about { margin-top: -96px; padding-top: 96px; }
 .about__inner {
   max-width: var(--maxw); margin-inline: auto;
