@@ -23,8 +23,8 @@ export const site = {
       { icon: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/tgoodlucko" },
       { icon: "telegram", label: "Telegram", href: "https://t.me/tgoluwaferanmi" },
       { icon: "email", label: "Email", href: "mailto:titiloyegoluwaferanmi@gmail.com" },
-      { icon: "phone", label: "Call 0915 993 4185", href: "tel:+2349159934185" },
-      { icon: "whatsapp", label: "WhatsApp 0915 993 4185", href: "https://wa.me/2349159934185" },
+      { icon: "phone", label: "Call 09138755400", href: "tel:+2349138755400" },
+      { icon: "whatsapp", label: "WhatsApp 09138755400", href: "https://wa.me/2349138755400" },
     ],
   },
   about: {
@@ -186,7 +186,7 @@ export const site = {
     buttons: [
       { label: "Message me on Telegram", href: "https://t.me/tgoluwaferanmi" },
       { icon: "x", label: "Message me on X", href: "https://x.com/tgoluwaferanmi" },
-      { icon: "whatsapp", label: "Message me on WhatsApp", href: "https://wa.me/2349159934185" },
+      { icon: "whatsapp", label: "Message me on WhatsApp", href: "https://wa.me/2349138755400" },
     ],
   },
   writing: {
