@@ -626,3 +626,22 @@ button { font: inherit; color: inherit; }
   .stone::after { left: 100%; width: var(--gap); }
   .stone:nth-child(even)::after { left: calc(0px - var(--gap)); }
 }
+
+/* ---------- Loading screen ---------- */
+html:has(.loader) { overflow: hidden; }
+.loader {
+  position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden;
+  background: #000; color: var(--cream);
+  animation: loader-up 0.95s cubic-bezier(0.76, 0, 0.24, 1) 2.15s forwards;
+}
+.loader__name {
+  margin: 0; white-space: nowrap; display: flex; gap: 0.22em;
+  font-size: min(10.4vw, 9rem); line-height: 1; letter-spacing: -0.055em; font-weight: 800;
+}
+.loader__name span {
+  display: inline-block;
+  animation: loader-smash 0.75s cubic-bezier(0.2, 1.15, 0.3, 1) 0.2s both;
+}
+.loader__name span:last-child { color: var(--orange); animation-delay: 0.6s; }
+@keyframes loader-smash { from { transform: translateX(100vw); } }
+@keyframes loader-up { to { transform: translateY(-100%); visibility: hidden; } }
