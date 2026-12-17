@@ -8,7 +8,7 @@ import CvButton from "./CvButton.jsx";
 const icons = { x: FaXTwitter, linkedin: FaLinkedinIn, telegram: FaTelegram, email: FiMail, phone: FiPhone, whatsapp: FaWhatsapp };
 
 export default function Hero() {
-  const { alias, role, intro, photo, building, action, socials, stats } = site.hero;
+  const { alias, role, intro, building, action, socials, stats } = site.hero;
   return (
     <section id="top" className="hero" aria-labelledby="hero-name">
       <div className="hero__title">
@@ -17,7 +17,16 @@ export default function Hero() {
       </div>
 
       <div className="hero__media">
-        <img src={photo} alt={`Portrait of ${site.name}`} width="1280" height="1229" />
+        <img
+          src="/images/portrait-800.webp"
+          srcset="/images/portrait-480.webp 480w, /images/portrait-800.webp 800w, /images/portrait.webp 1280w"
+          sizes="(min-width: 900px) 52vw, 100vw"
+          alt={`Portrait of ${site.name}`}
+          width="1280"
+          height="1229"
+          fetchpriority="high"
+          decoding="async"
+        />
         <dl className="hero__float">
           {stats.slice(0, 3).map((s) => (
             <div key={s.label}>

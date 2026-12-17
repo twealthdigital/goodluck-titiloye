@@ -1,13 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function Loader() {
-  const [show, setShow] = useState(
-    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  const [show, setShow] = useState(true);
+  const ref = useRef(null);
 
-  // Fallback in case animationend never fires (e.g. the tab is in the background)
   useEffect(() => {
-    const t = setTimeout(() => setShow(false), 4500);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setShow(false);
+    // The page is prerendered, so the animation may already be done before this script runs
+    const anims = ref.current?.getAnimations?.() ?? [];
+    Promise.all(anims.map((a) => a.finished)).then(() => setShow(false)).catch(() => {});
+    const t = setTimeout(() => setShow(false), 3000); // fallback, e.g. background tab
     return () => clearTimeout(t);
   }, []);
 
@@ -19,6 +21,7 @@ export default function Loader() {
   if (!show) return null;
   return (
     <div
+      ref={ref}
       className="loader"
       aria-hidden="true"
       onAnimationEnd={(e) => e.animationName === "loader-up" && setShow(false)}

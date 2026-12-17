@@ -26,21 +26,28 @@ function parse(url) {
 // a card that opens the post stays visible, so there is always something to tap.
 function Post({ url, label, date }) {
   const { handle, id } = parse(url);
+  const wrap = useRef(null);
   const box = useRef(null);
   const [live, setLive] = useState(false);
 
+  // X's script is heavy, so it only loads once this post is close to the screen
   useEffect(() => {
     let cancelled = false;
     const el = box.current;
-    loadX()
-      .then((twttr) => cancelled ? null : twttr.widgets.createTweet(id, el.appendChild(document.createElement("div")), { theme: "dark", conversation: "none", dnt: true, align: "center" }))
-      .then((node) => { if (!cancelled && node) setLive(true); })
-      .catch(() => {});
-    return () => { cancelled = true; if (el) el.innerHTML = ""; };
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      loadX()
+        .then((twttr) => cancelled ? null : twttr.widgets.createTweet(id, el.appendChild(document.createElement("div")), { theme: "dark", conversation: "none", dnt: true, align: "center" }))
+        .then((node) => { if (!cancelled && node) setLive(true); })
+        .catch(() => {});
+    }, { rootMargin: "600px 0px" });
+    io.observe(wrap.current);
+    return () => { cancelled = true; io.disconnect(); if (el) el.innerHTML = ""; };
   }, [id]);
 
   return (
-    <div className="post">
+    <div className="post" ref={wrap}>
       <p className="post__label"><span>{label}</span><time>{date}</time></p>
       <div ref={box} className="post__live" hidden={!live} />
       {!live && (

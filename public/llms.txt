@@ -1,0 +1,12 @@
+# Goodluck Titiloye
+
+> Web3 entrepreneur, founder and business development and growth operator. Founder of Orboltlabs, an AI execution layer for Solana. Business Development at Pard Wallet, and ambassador for Arbitrum, Zivoe, Quranium and SkyTrade.
+
+The site is a single page with About, Experience, Ventures, Milestones and Posts sections.
+
+## Links
+
+- [Orboltlabs](https://orboltlabs.vercel.app/): the AI execution layer for Solana he founded
+- [X](https://x.com/tgoluwaferanmi): posts and threads
+- [LinkedIn](https://www.linkedin.com/in/tgoodlucko): professional profile
+- [Telegram](https://t.me/tgoluwaferanmi): direct message

@@ -57,7 +57,7 @@ export const site = {
           "Built and manage the strategic relationships that raise Pard Wallet’s visibility across the Web3 and DeFi space.",
         ],
         images: [
-          { label: "Pard Wallet logo", src: "/images/experience/pard-wallet-logo.webp", kind: "logo" },
+          { label: "Pard Wallet logo", src: "/images/experience/pard-wallet-logo.webp", w: 256, h: 256, kind: "logo" },
           { label: "Pard Wallet on X", src: null },
         ],
       },
@@ -73,8 +73,8 @@ export const site = {
           "Support community discussions and awareness campaigns that help new users adopt Arbitrum and keep its presence strong in Web3.",
         ],
         images: [
-          { label: "Arbitrum logo", src: "/images/experience/arbitrum-logo.webp", kind: "logo" },
-          { label: "Arbitrum on X", src: "/images/experience/arbitrum-profile.webp", kind: "screenshot" },
+          { label: "Arbitrum logo", src: "/images/experience/arbitrum-logo.webp", w: 256, h: 256, kind: "logo" },
+          { label: "Arbitrum on X", src: "/images/experience/arbitrum-profile.webp", w: 591, h: 1280, kind: "screenshot" },
         ],
       },
       {
@@ -89,8 +89,8 @@ export const site = {
           "Build awareness and engagement across crypto-native users, institutions and the wider global DeFi audience.",
         ],
         images: [
-          { label: "Zivoe logo", src: "/images/experience/zivoe-logo.webp", kind: "logo" },
-          { label: "Zivoe on X", src: "/images/experience/zivoe-profile.webp", kind: "screenshot" },
+          { label: "Zivoe logo", src: "/images/experience/zivoe-logo.webp", w: 200, h: 200, kind: "logo" },
+          { label: "Zivoe on X", src: "/images/experience/zivoe-profile.webp", w: 591, h: 1280, kind: "screenshot" },
         ],
       },
       {
@@ -105,7 +105,7 @@ export const site = {
           "Work with the core team on consistent messaging that attracts supporters and keeps them.",
         ],
         images: [
-          { label: "Quranium logo", src: "/images/experience/quranium-logo.webp", kind: "logo" },
+          { label: "Quranium logo", src: "/images/experience/quranium-logo.webp", w: 256, h: 256, kind: "logo" },
           { label: "Quranium on X", src: null },
         ],
       },
@@ -121,8 +121,8 @@ export const site = {
           "Support campaigns that build momentum among traders and long-term community members.",
         ],
         images: [
-          { label: "SkyTrade logo", src: "/images/experience/skytrade-logo.webp", kind: "logo" },
-          { label: "SkyTrade on X", src: "/images/experience/skytrade-profile.webp", kind: "screenshot" },
+          { label: "SkyTrade logo", src: "/images/experience/skytrade-logo.webp", w: 256, h: 256, kind: "logo" },
+          { label: "SkyTrade on X", src: "/images/experience/skytrade-profile.webp", w: 591, h: 1280, kind: "screenshot" },
         ],
       },
       {
@@ -137,7 +137,7 @@ export const site = {
           "It also runs VictusMarkets, a platform for currency hedging and stablecoin FX.",
         ],
         images: [
-          { label: "Victus Global logo", src: "/images/experience/victus-global-logo.webp", kind: "logo" },
+          { label: "Victus Global logo", src: "/images/experience/victus-global-logo.webp", w: 256, h: 256, kind: "logo" },
           { label: "Victus Global on X", src: null },
         ],
       },

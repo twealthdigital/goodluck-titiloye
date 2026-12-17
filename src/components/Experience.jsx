@@ -99,10 +99,10 @@ function ImageSlot({ image, company, onOpen }) {
       {image.src && <button type="button" className="slot__open" onClick={onOpen} aria-label={`View ${image.label}`} />}
       {image.src && image.kind === "logo" ? (
         <div className="slot__frame slot__frame--logo">
-          <img src={image.src} alt={`${company}: ${image.label}`} loading="lazy" />
+          <img src={image.src} alt={`${company}: ${image.label}`} width={image.w} height={image.h} loading="lazy" decoding="async" />
         </div>
       ) : image.src ? (
-        <img className="slot__frame" src={image.src} alt={`${company}: ${image.label}`} loading="lazy" />
+        <img className="slot__frame" src={image.src} alt={`${company}: ${image.label}`} width={image.w} height={image.h} loading="lazy" decoding="async" />
       ) : (
         <div className="slot__frame slot__frame--empty">
           <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

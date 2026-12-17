@@ -1,7 +1,9 @@
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import preact from "@preact/preset-vite";
 
+// Preact (via its React compat layer) keeps the JS tiny for low end phones.
 export default defineConfig({
-  plugins: [react()],
-  build: { target: "es2020", cssCodeSplit: true },
+  plugins: [preact()],
+  build: { target: "es2020", cssCodeSplit: false, modulePreload: { polyfill: false } },
+  ssr: { noExternal: true },
 });

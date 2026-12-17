@@ -43,11 +43,21 @@ function parseColor(c) {
   return { a, lum: (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 };
 }
 
+const colorCache = new WeakMap();
+const bgOf = (el) => {
+  let c = colorCache.get(el);
+  if (c === undefined) {
+    c = parseColor(getComputedStyle(el).backgroundColor);
+    colorCache.set(el, c);
+  }
+  return c;
+};
+
 /** True if the first solid background found under this point is dark. */
 function darkUnder(x, y) {
   for (const el of document.elementsFromPoint(x, y)) {
     if (el.closest(".header, .scrim, .loader")) continue;
-    const c = parseColor(getComputedStyle(el).backgroundColor);
+    const c = bgOf(el);
     if (c && c.a > 0.5) return c.lum < 0.45;
   }
   return false;
