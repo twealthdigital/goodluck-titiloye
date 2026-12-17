@@ -670,3 +670,37 @@ html:has(.loader) { overflow: hidden; }
 @media (max-width: 767px) and (max-device-width: 767px) and (min-device-aspect-ratio: 52/100) {
   :root { --top-offset: max(14px, calc(env(safe-area-inset-top, 0px) + 4px)); }
 }
+
+/* ---------- Experience carousel ---------- */
+.roles {
+  display: flex; gap: 16px; border-top: 0;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  scrollbar-width: none; cursor: grab;
+}
+.roles::-webkit-scrollbar { display: none; }
+.roles.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.role, .role:last-child {
+  flex: 0 0 min(88%, 440px); scroll-snap-align: start;
+  display: flex; flex-direction: column; gap: 20px;
+  padding: 26px 24px; border: 0; border-radius: 28px; border-bottom-left-radius: 52px;
+  background: var(--ink); color: var(--cream);
+}
+.role__meta { position: static !important; }
+.role__meta h3 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
+.role__title { font-size: 1.05rem; }
+.role__period { color: var(--muted-on-dark); font-size: 0.88rem; }
+.role__summary { font-size: 1.05rem; }
+.role__body { flex: 1; display: flex; flex-direction: column; }
+.role__points { gap: 10px; margin-top: 18px; font-size: 0.93rem; }
+.role__images { display: flex; gap: 12px; margin-top: auto; padding-top: 24px; }
+.role .slot { width: 112px; }
+.role .slot__frame { aspect-ratio: 1; border-radius: 16px; }
+.role .slot__frame--logo { background: var(--cream); border: 0; }
+.role .slot figcaption { margin-top: 7px; font-size: 0.75rem; }
+.roles__nav { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.roles__nav span { margin-right: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.roles__nav button {
+  width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--ink); color: var(--cream); font-size: 1.1rem; transition: background-color 0.2s;
+}
+.roles__nav button:hover, .roles__nav button:focus-visible { background: var(--orange); }

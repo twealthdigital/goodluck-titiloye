@@ -1,4 +1,55 @@
+import { useEffect, useRef, useState } from "react";
 import { site } from "../data/site.js";
+
+// Touch uses native swiping with scroll snap. This adds mouse dragging, arrows and the counter.
+function useCarousel() {
+  const ref = useRef(null);
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const el = ref.current;
+    let x = null, left = 0;
+    const down = (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      x = e.clientX;
+      left = el.scrollLeft;
+      el.classList.add("is-dragging");
+      e.preventDefault();
+    };
+    const move = (e) => {
+      if (x !== null) el.scrollLeft = left - (e.clientX - x);
+    };
+    const up = () => {
+      x = null;
+      el.classList.remove("is-dragging");
+    };
+    const scroll = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      const last = el.children.length - 1;
+      const step = el.children[1] ? el.children[1].offsetLeft - el.children[0].offsetLeft : 1;
+      setIndex(max > 0 && el.scrollLeft >= max - 4 ? last : Math.min(last, Math.round(el.scrollLeft / step)));
+    };
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("scroll", scroll, { passive: true });
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    return () => {
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("scroll", scroll);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+    };
+  }, []);
+
+  const go = (dir) => {
+    const el = ref.current;
+    const step = el.children[1] ? el.children[1].offsetLeft - el.children[0].offsetLeft : el.clientWidth;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
+  return { ref, index, go };
+}
 
 function ImageSlot({ image, company }) {
   return (
@@ -26,6 +77,7 @@ function ImageSlot({ image, company }) {
 
 export default function Experience() {
   const { heading, accent, text, roles } = site.experience;
+  const { ref, index, go } = useCarousel();
   return (
     <section id="experience" className="experience" aria-labelledby="experience-heading">
       <div className="experience__inner">
@@ -34,7 +86,7 @@ export default function Experience() {
           <p>{text}</p>
         </header>
 
-        <ol className="roles">
+        <ol className="roles" ref={ref}>
           {roles.map((r) => (
             <li key={r.id} className="role" aria-labelledby={`${r.id}-name`}>
               <div className="role__meta">
@@ -56,6 +108,12 @@ export default function Experience() {
             </li>
           ))}
         </ol>
+
+        <div className="roles__nav">
+          <span>{String(index + 1).padStart(2, "0")} / {String(roles.length).padStart(2, "0")}</span>
+          <button type="button" onClick={() => go(-1)} aria-label="Previous experience">←</button>
+          <button type="button" onClick={() => go(1)} aria-label="Next experience">→</button>
+        </div>
       </div>
     </section>
   );
