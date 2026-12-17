@@ -130,8 +130,12 @@ export const site = {
         company: "Victus Global",
         role: "Business Development Manager",
         // No dates yet: add `period: "..."` when known.
-        summary: "I worked as Business Development Manager at Victus Global, a venture capital fund focused on digital assets.",
-        points: [],
+        summary: "I worked as Business Development Manager at Victus Global, a Web3 digital asset firm that pairs trading and liquidity services with venture funding for blockchain projects.",
+        points: [
+          "Victus Global provides institutional OTC trading, market making and token liquidity across exchanges.",
+          "In August 2025 the firm launched a $10 million fund to back low cap blockchain projects that already show traction and market fit.",
+          "It also runs VictusMarkets, a platform for currency hedging and stablecoin FX.",
+        ],
         images: [
           { label: "Victus Global logo", src: "/images/experience/victus-global-logo.webp", kind: "logo" },
           { label: "Victus Global on X", src: null },

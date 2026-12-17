@@ -3,7 +3,7 @@ import { site } from "../data/site.js";
 import Lightbox from "./Lightbox.jsx";
 
 // Touch uses native swiping with scroll snap. This adds mouse dragging, arrows and the counter.
-function useCarousel() {
+function useCarousel(paused) {
   const ref = useRef(null);
   const [index, setIndex] = useState(0);
 
@@ -54,6 +54,37 @@ function useCarousel() {
     };
   }, []);
 
+  // Autoslide: waits while off screen, hovered, focused, recently touched or while an image is open
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = ref.current;
+    let visible = false, hover = false, holdUntil = 0;
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.35 });
+    io.observe(el);
+    const enter = (e) => { if (e.pointerType === "mouse") hover = true; };
+    const leave = () => { hover = false; };
+    const hold = () => { holdUntil = Date.now() + 7000; };
+    const events = ["pointerdown", "touchstart", "touchmove", "touchend", "wheel"];
+    el.addEventListener("pointerenter", enter);
+    el.addEventListener("pointerleave", leave);
+    events.forEach((n) => el.addEventListener(n, hold, { passive: true }));
+    const id = setInterval(() => {
+      if (!visible || hover || document.hidden || Date.now() < holdUntil) return;
+      if (el.classList.contains("is-dragging") || el.querySelector(":focus-visible")) return;
+      const max = el.scrollWidth - el.clientWidth;
+      const step = el.children[1] ? el.children[1].offsetLeft - el.children[0].offsetLeft : el.clientWidth;
+      if (el.scrollLeft >= max - 4) el.scrollTo({ left: 0, behavior: "smooth" });
+      else el.scrollBy({ left: step, behavior: "smooth" });
+    }, 4000);
+    return () => {
+      clearInterval(id);
+      io.disconnect();
+      el.removeEventListener("pointerenter", enter);
+      el.removeEventListener("pointerleave", leave);
+      events.forEach((n) => el.removeEventListener(n, hold));
+    };
+  }, [paused]);
+
   const go = (dir) => {
     const el = ref.current;
     const step = el.children[1] ? el.children[1].offsetLeft - el.children[0].offsetLeft : el.clientWidth;
@@ -89,8 +120,8 @@ function ImageSlot({ image, company, onOpen }) {
 
 export default function Experience() {
   const { heading, accent, text, roles } = site.experience;
-  const { ref, index, go } = useCarousel();
   const [viewing, setViewing] = useState(null);
+  const { ref, index, go } = useCarousel(viewing !== null);
   const gallery = roles.flatMap((r) => r.images.filter((img) => img.src).map((img) => ({ ...img, company: r.company })));
   return (
     <section id="experience" className="experience" aria-labelledby="experience-heading">
