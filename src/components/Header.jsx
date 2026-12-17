@@ -3,6 +3,7 @@ import { FaLinkedinIn, FaTelegram, FaWhatsapp, FaXTwitter } from "react-icons/fa
 import { FiMail, FiPhone } from "react-icons/fi";
 import { site } from "../data/site.js";
 import { useActiveSection, useHeaderState, useOverDark } from "../hooks/useHeaderState.js";
+import { useSwipeToClose } from "../hooks/useSwipeToClose.js";
 import Logo from "./Logo.jsx";
 import NavList from "./NavList.jsx";
 import Button from "./Button.jsx";
@@ -18,6 +19,7 @@ function Header() {
   const onDark = useOverDark(barRef);
 
   const close = useCallback(() => setOpen(false), []);
+  useSwipeToClose(open, close);
 
   // Escape closes the menu, desktop width closes it, body scroll locks while open
   useEffect(() => {

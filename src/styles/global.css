@@ -761,3 +761,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
   }
   .header.is-open .logo .logo__first { color: #fff; }
 }
+
+/* Menu swipe: the browser keeps vertical scrolling, we handle horizontal */
+.menu, .menu__body, .menu__body * { touch-action: pan-y; }
