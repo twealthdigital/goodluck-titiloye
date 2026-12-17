@@ -607,7 +607,7 @@ button { font: inherit; color: inherit; }
   font-size: 1rem; font-weight: 600; line-height: 1.3; text-align: center;
 }
 .venture__flow li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -22px; width: 22px; margin-left: -11px; text-align: center; color: var(--orange); font-weight: 700; }
-.venture__flow li:last-child { box-shadow: 0 0 0 2px var(--orange); }
+.venture__flow li:last-child { background: var(--orange); color: #fff; }
 @media (min-width: 900px) {
   .venture__flow { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
   .venture__flow li { display: grid; place-items: center; min-height: 84px; }
