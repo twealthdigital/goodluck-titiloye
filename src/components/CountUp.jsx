@@ -18,8 +18,11 @@ export default function CountUp({ value, duration = 2200 }) {
       seen.disconnect();
       frame = requestAnimationFrame(tick);
     });
-    seen.observe(ref.current);
+    const begin = () => seen.observe(ref.current);
+    if (document.querySelector(".loader")) window.addEventListener("loader:done", begin, { once: true });
+    else begin();
     return () => {
+      window.removeEventListener("loader:done", begin);
       seen.disconnect();
       cancelAnimationFrame(frame);
     };

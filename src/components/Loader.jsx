@@ -11,6 +11,11 @@ export default function Loader() {
     return () => clearTimeout(t);
   }, []);
 
+  // Tell the page it is visible now, so things like the counters can start
+  useEffect(() => {
+    if (!show) window.dispatchEvent(new Event("loader:done"));
+  }, [show]);
+
   if (!show) return null;
   return (
     <div

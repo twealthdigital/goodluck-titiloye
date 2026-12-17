@@ -46,7 +46,7 @@ function parseColor(c) {
 /** True if the first solid background found under this point is dark. */
 function darkUnder(x, y) {
   for (const el of document.elementsFromPoint(x, y)) {
-    if (el.closest(".header, .scrim")) continue;
+    if (el.closest(".header, .scrim, .loader")) continue;
     const c = parseColor(getComputedStyle(el).backgroundColor);
     if (c && c.a > 0.5) return c.lum < 0.45;
   }
