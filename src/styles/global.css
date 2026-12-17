@@ -417,6 +417,17 @@ button { font: inherit; color: inherit; }
   .header.is-scrolled .header__bar { box-shadow: none; }
   .header.is-on-dark .header__bar { color: #fff; }
   .header.is-open .header__bar { color: var(--orange); }
+  /* solid header strip with a small shadow underneath */
+  .header::before {
+    opacity: 1; height: calc(100% + 10px);
+    background: var(--bg);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    -webkit-mask-image: none; mask-image: none;
+    transition: opacity 0.3s, background-color 0.25s;
+  }
+  .header.is-on-dark::before { background: #000; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+  .header.is-open::before { opacity: 0; }
 }
 
 /* Phones and tablets: the glass card hangs below the portrait, and the two hero buttons stay on one row */
@@ -468,6 +479,7 @@ button { font: inherit; color: inherit; }
 .role__period { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font-size: 0.95rem; color: rgba(0, 0, 0, 0.62); }
 .role__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); flex: none; }
 .role__summary { margin: 0; max-width: 52ch; font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.45; letter-spacing: -0.01em; }
+.role__summary--bold { font-weight: 700; }
 .role__points { display: grid; gap: 12px; margin: 22px 0 0; max-width: 62ch; }
 .role__points li { position: relative; padding-left: 22px; line-height: 1.55; }
 .role__points li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }

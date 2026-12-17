@@ -49,6 +49,7 @@ export const site = {
         company: "Pard Wallet",
         role: "Business Development",
         period: "July 2025 – Present",
+        bold: true,
         summary: "I own partnerships and ecosystem growth for Pard Wallet, turning relationships with other Web3 teams into real reach for the product.",
         points: [
           "Secured partnerships with blockchain projects, DAOs and DeFi protocols, including token integrations and exchange collaborations.",

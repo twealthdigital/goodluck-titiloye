@@ -43,7 +43,7 @@ export default function Experience() {
                 {r.period && <p className="role__period"><span className="role__dot" aria-hidden="true" />{r.period} · Remote</p>}
               </div>
               <div className="role__body">
-                <p className="role__summary">{r.summary}</p>
+                <p className={`role__summary${r.bold ? " role__summary--bold" : ""}`}>{r.summary}</p>
                 {r.points.length > 0 && (
                   <ul className="role__points">
                     {r.points.map((p) => <li key={p}>{p}</li>)}
