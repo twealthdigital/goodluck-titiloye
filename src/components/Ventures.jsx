@@ -13,8 +13,9 @@ export default function Ventures() {
               <p className="venture__role">{v.role}</p>
               <h3>{v.name}</h3>
               <p className="venture__tagline">{v.tagline}</p>
-              <p className="venture__text">{v.text}</p>
-              {v.vision && <p className="venture__vision">{v.vision}</p>}
+              {v.paragraphs.map((t) => <p key={t} className="venture__text">{t}</p>)}
+              <p className="venture__label">{v.visionLabel}</p>
+              {v.vision.map((t) => <p key={t} className="venture__text venture__vision">{t}</p>)}
               <div className="venture__actions">
                 <Button href={v.website} target="_blank" rel="noreferrer" icon={false}>Visit website</Button>
                 {v.links.map((l) => (
@@ -22,23 +23,23 @@ export default function Ventures() {
                 ))}
               </div>
             </div>
-            <ul className="venture__stages" aria-label={`${v.name} capabilities`}>
-              {v.milestones.map((m) => (
-                <li key={m.title}>
-                  <span>{m.status}</span>
-                  <p>{m.title}</p>
-                  <small>{m.text}</small>
-                </li>
-              ))}
-            </ul>
-            {v.flow && (
-              <div className="venture__flowwrap">
-                <p className="venture__flowlabel">How it works</p>
-                <ol className="venture__flow">
-                  {v.flow.map((step) => <li key={step}>{step}</li>)}
-                </ol>
-              </div>
-            )}
+            <div className="venture__caps">
+              <p className="venture__label">{v.capabilitiesLabel}</p>
+              <ul className="venture__stages">
+                {v.capabilities.map((c) => (
+                  <li key={c.title}>
+                    <p>{c.title}</p>
+                    <small>{c.text}</small>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="venture__flowwrap">
+              <p className="venture__label">{v.flowLabel}</p>
+              <ol className="venture__flow">
+                {v.flow.map((step) => <li key={step}>{step}</li>)}
+              </ol>
+            </div>
           </article>
         ))}
       </div>

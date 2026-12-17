@@ -22,7 +22,7 @@ html = html.replace('<div id="root"></div>', `<div id="root">${render()}</div>`)
 
 // 3. SEO and sharing tags
 const title = "Goodluck Titiloye | Web3 Founder & Growth Operator";
-const desc = "Goodluck Titiloye is a Web3 entrepreneur, founder and business development and growth operator. He builds Orboltlabs, agentic AI execution infrastructure for Solana, and grows Web3 projects through partnerships, community and go-to-market.";
+const desc = "Goodluck Titiloye is a Web3 entrepreneur, founder and business development and growth operator. He builds Orboltlabs, an agentic AI execution infrastructure for Solana, and grows Web3 projects through partnerships, community and go-to-market.";
 const sameAs = site.hero.socials.filter((s) => s.href.startsWith("http")).map((s) => s.href);
 const person = {
   "@context": "https://schema.org", "@type": "Person", name: site.name,

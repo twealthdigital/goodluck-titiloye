@@ -9,7 +9,7 @@ export const site = {
     role: "Web3 entrepreneur, founder and growth operator",
     intro: "I build Web3 ventures and grow them through business development, partnerships and go-to-market strategy.",
     photo: "/images/portrait.webp",
-    building: { label: "Currently building", name: "Orboltlabs", text: "Agentic AI execution infrastructure for Solana, run by our own AI agent.", cta: "View", href: "https://orboltlabs.vercel.app/" },
+    building: { label: "Currently building", name: "Orboltlabs", text: "Agentic AI Execution Infrastructure for Solana.", cta: "View", href: "https://orboltlabs.vercel.app/" },
     action: { label: "View ventures", href: "#ventures" },
     // Figures from his resume.
     stats: [
@@ -151,23 +151,31 @@ export const site = {
       {
         name: "Orboltlabs",
         role: "Founder",
-        tagline: "Agentic AI execution infrastructure for Solana.",
-        text: "Orboltlabs is building its own AI agent that understands plain-language instructions, coordinates our execution infrastructure and carries out supported on-chain operations on Solana. Token creation and launching are our first application, not the whole company.",
-        vision: "Our vision is to make blockchain easier to use by removing the complexity of traditional Web3 interfaces, and to support more Solana operations over time.",
+        tagline: "Agentic AI Execution Infrastructure for Solana.",
+        // Copy below is the client's approved wording. Do not reword it without their sign-off.
+        paragraphs: [
+          "Orboltlabs is building an AI-powered execution infrastructure that enables users to interact with the Solana blockchain through natural language using our own agentic AI.",
+          "Rather than relying on external AI assistants, Orboltlabs provides its own AI agent that understands user instructions, coordinates the underlying execution infrastructure, and facilitates supported on-chain operations.",
+        ],
+        visionLabel: "Product Vision",
+        vision: [
+          "Our vision is to make blockchain interaction more accessible by removing the complexity of traditional Web3 interfaces.",
+          "We are building beyond a token launchpad. Token creation and launching are initial applications of a broader AI execution infrastructure designed to support more Solana operations over time.",
+        ],
         website: "https://orboltlabs.vercel.app/",
         links: [
           { label: "X", href: "https://x.com/orboltlabs" },
           { label: "Telegram", href: "https://t.me/orboltlabsannouncement" },
         ],
-        // How a request moves through the product
+        flowLabel: "Our architecture",
         flow: ["User", "Orboltlabs AI Agent", "Orboltlabs Execution Infrastructure", "Solana Blockchain", "Transaction Result"],
-        // Be honest here: only use "Live" for something that is verified in the current build.
-        milestones: [
-          { status: "Core", title: "AI-powered execution", text: "Turns natural-language instructions into structured blockchain operations." },
-          { status: "First application", title: "Token creation", text: "Create and deploy Solana tokens through conversation." },
-          { status: "Designed", title: "Liquidity operations", text: "Support for liquidity-related operations in the Solana ecosystem." },
-          { status: "Roadmap", title: "Token management", text: "Manage supported token operations through the AI agent." },
-          { status: "Roadmap", title: "Transaction intelligence", text: "Access and track relevant on-chain transaction activity." },
+        capabilitiesLabel: "Core Product Capabilities",
+        capabilities: [
+          { title: "Token Creation", text: "Create and deploy tokens on Solana through conversational instructions." },
+          { title: "Liquidity Operations", text: "Support liquidity-related operations within the Solana ecosystem." },
+          { title: "Token Management", text: "Manage supported token operations through the AI agent." },
+          { title: "Transaction Intelligence", text: "Access and track relevant on-chain transaction activity." },
+          { title: "AI-Powered Execution", text: "Translate natural-language instructions into structured blockchain operations." },
         ],
       },
     ],
@@ -181,7 +189,7 @@ export const site = {
       { date: "June 2025", title: "Entered Web3 as an ambassador", text: "Joined Zivoe, Quranium and SkyTrade, creating content and growing their communities." },
       { date: "July 2025", title: "Stepped into business development", text: "Took on Business Development at Pard Wallet, Outreach Manager at CryptoAuto and an ambassador role with Arbitrum." },
       { date: "The results so far", title: "10+ projects supported", text: "Helped bring in 5,000+ new users, lift engagement by 200%+ and form strategic partnerships across the ecosystem." },
-      { date: "Now", title: "Building Orboltlabs", text: "Founder of Orboltlabs, building agentic AI execution infrastructure for Solana." },
+      { date: "Now", title: "Building Orboltlabs", text: "Founder of Orboltlabs, an AI × Web3 infrastructure company building its own intelligent execution layer for Solana." },
     ],
   },
   footer: {
