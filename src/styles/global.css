@@ -731,22 +731,42 @@ html:has(.loader) { overflow: hidden; }
 html:has(.lightbox[open]) { overflow: hidden; }
 .lightbox {
   width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0;
-  padding: calc(env(safe-area-inset-top, 0px) + 64px) 16px calc(env(safe-area-inset-bottom, 0px) + 20px);
-  background: rgba(0, 0, 0, 0.92); color: var(--cream);
+  padding: calc(env(safe-area-inset-top, 0px) + 64px) 0 calc(env(safe-area-inset-bottom, 0px) + 20px);
+  background: rgba(0, 0, 0, 0.92); color: var(--cream); overflow: hidden;
 }
-.lightbox[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+/* the visible height on phones (the address bar can't push the arrows out of view) */
+@supports (height: 100dvh) { .lightbox { height: 100dvh; max-height: 100dvh; } }
+.lightbox[open] { display: flex; flex-direction: column; align-items: center; gap: 16px; animation: lb-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.lightbox[open].is-closing { animation: lb-drop 0.24s cubic-bezier(0.4, 0, 1, 1) both; }
 .lightbox::backdrop { background: transparent; }
+@keyframes lb-rise { from { opacity: 0; transform: translate3d(0, 56px, 0); } to { opacity: 1; transform: none; } }
+@keyframes lb-drop { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate3d(0, 56px, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open], .lightbox[open].is-closing { animation: none; }
+  .lightbox__track { transition: none; }
+}
+/* image area takes whatever room is left; the arrows always sit below it */
+.lightbox__stage { position: relative; flex: 1 1 0; min-height: 0; width: 100%; overflow: hidden; touch-action: pan-y pinch-zoom; cursor: grab; }
+.lightbox__stage:active { cursor: grabbing; }
+.lightbox__track {
+  position: absolute; inset: 0; display: flex;
+  transform: translate3d(calc(var(--i, 0) * -100% + var(--dx, 0px)), 0, 0);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform;
+}
+.lightbox__track.is-dragging { transition: none; }
+.lightbox__slide { flex: 0 0 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 0 16px; }
 .lightbox img {
-  display: block; min-height: 0; max-width: min(100%, 900px); max-height: calc(100% - 68px);
-  object-fit: contain; border-radius: 16px; touch-action: pan-y pinch-zoom; user-select: none;
+  display: block; max-width: min(100%, 900px); max-height: 100%; width: auto; height: auto;
+  object-fit: contain; border-radius: 16px; user-select: none; -webkit-user-drag: none;
 }
 .lightbox button {
   flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
-  background: var(--cream); color: #000; font-size: 1.05rem; transition: background-color 0.2s;
+  background: var(--cream); color: #000; font-size: 1.05rem; transition: background-color 0.2s, opacity 0.2s;
 }
 .lightbox button:hover, .lightbox button:focus-visible { background: var(--orange); }
-.lightbox .lightbox__close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); right: 16px; }
-.lightbox__nav { display: flex; align-items: center; gap: 16px; }
+.lightbox button:disabled { opacity: 0.3; cursor: default; background: var(--cream); }
+.lightbox .lightbox__close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); right: 16px; z-index: 2; }
+.lightbox__nav { flex: none; display: flex; align-items: center; gap: 16px; padding: 0 16px; }
 .lightbox__nav p { margin: 0; min-width: 150px; display: grid; text-align: center; font-weight: 600; line-height: 1.3; }
 .lightbox__nav span { font-size: 0.8rem; font-weight: 500; color: var(--muted-on-dark); font-variant-numeric: tabular-nums; }
 
