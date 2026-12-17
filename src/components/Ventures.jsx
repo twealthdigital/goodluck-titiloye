@@ -1,25 +1,11 @@
-import { useEffect, useRef, useState } from "react";
 import { site } from "../data/site.js";
+import useCarousel from "../hooks/useCarousel.js";
 import Button from "./Button.jsx";
 
-// On phones the capability cards are a swipe carousel (native touch scrolling with snap).
-// The dots just follow the scroll position.
+// On phones the capability cards are a swipe carousel: touch swipe, mouse drag and auto-advance,
+// the same behaviour as the Experience carousel. The dots follow the scroll position.
 function Capabilities({ items }) {
-  const ref = useRef(null);
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const el = ref.current;
-    const onScroll = () => {
-      const last = el.children.length - 1;
-      const step = el.children[1] ? el.children[1].offsetLeft - el.children[0].offsetLeft : 1;
-      const max = el.scrollWidth - el.clientWidth;
-      setIndex(max > 0 && el.scrollLeft >= max - 4 ? last : Math.min(last, Math.round(el.scrollLeft / step)));
-    };
-    el.addEventListener("scroll", onScroll, { passive: true });
-    return () => el.removeEventListener("scroll", onScroll);
-  }, []);
-
+  const { ref, index } = useCarousel();
   return (
     <>
       <ul className="venture__stages" ref={ref}>

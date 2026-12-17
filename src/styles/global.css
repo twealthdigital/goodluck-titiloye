@@ -596,6 +596,8 @@ button { font: inherit; color: inherit; }
     -webkit-overflow-scrolling: touch;
   }
   .venture__stages::-webkit-scrollbar { display: none; }
+  .venture__stages.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+  .venture__stages img, .venture__stages a { -webkit-user-drag: none; }
   .venture__stages li { flex: 0 0 min(82%, 340px); scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; }
   .venture__dots { display: flex; justify-content: center; gap: 8px; }
   .venture__dots span { width: 8px; height: 8px; border-radius: 50%; background: #3a3a3e; transition: background-color 0.25s, width 0.25s; }
