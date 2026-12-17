@@ -560,8 +560,9 @@ button { font: inherit; color: inherit; }
 .footer h2 span { display: block; color: var(--orange); }
 .footer__top p { margin: 0; max-width: 46ch; font-size: clamp(1.05rem, 1.8vw, 1.3rem); color: var(--muted-on-dark); }
 .footer .btn { border: 1px solid #3A3631; }
-.footer__buttons { display: grid; gap: 12px; justify-items: start; justify-self: stretch; }
-@media (min-width: 900px) { .footer__buttons { display: flex; flex-wrap: wrap; } }
+.footer__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.footer .btn.btn--app { width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; border-radius: 50%; font-size: 1.25rem; }
+.btn--app .btn__label { display: grid; place-items: center; }
 .footer__cols {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 20px;
   margin-top: clamp(56px, 8vw, 96px); padding-top: 40px; border-top: 1px solid var(--line-on-dark);

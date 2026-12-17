@@ -180,8 +180,8 @@ export const site = {
     text: "Partnerships, growth, go-to-market or a venture you want to talk through. My inbox is open.",
     buttons: [
       { label: "Message me on Telegram", href: "https://t.me/tgoluwaferanmi" },
-      { label: "Message me on X", href: "https://x.com/tgoluwaferanmi" },
-      { label: "Message me on WhatsApp", href: "https://wa.me/2349159934185" },
+      { icon: "x", label: "Message me on X", href: "https://x.com/tgoluwaferanmi" },
+      { icon: "whatsapp", label: "Message me on WhatsApp", href: "https://wa.me/2349159934185" },
     ],
   },
   writing: {

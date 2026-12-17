@@ -1,5 +1,8 @@
+import { FaWhatsapp, FaXTwitter } from "react-icons/fa6";
 import { site } from "../data/site.js";
 import Button from "./Button.jsx";
+
+const icons = { x: FaXTwitter, whatsapp: FaWhatsapp };
 
 export default function Footer() {
   const { heading, accent, text, buttons } = site.footer;
@@ -10,9 +13,16 @@ export default function Footer() {
           <h2>{heading} <span>{accent}</span></h2>
           <p>{text}</p>
           <div className="footer__buttons">
-            {buttons.map((b) => (
-              <Button key={b.href} href={b.href} target="_blank" rel="noreferrer">{b.label}</Button>
-            ))}
+            {buttons.map((b) => {
+              const Icon = icons[b.icon];
+              return Icon ? (
+                <Button key={b.href} href={b.href} target="_blank" rel="noreferrer" icon={false} className="btn--app" aria-label={b.label} title={b.label}>
+                  <Icon aria-hidden="true" />
+                </Button>
+              ) : (
+                <Button key={b.href} href={b.href} target="_blank" rel="noreferrer">{b.label}</Button>
+              );
+            })}
           </div>
         </div>
         <div className="footer__cols">
