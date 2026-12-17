@@ -1,4 +1,6 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { FaLinkedinIn, FaTelegram, FaWhatsapp, FaXTwitter } from "react-icons/fa6";
+import { FiMail, FiPhone } from "react-icons/fi";
 import { site } from "../data/site.js";
 import { useActiveSection, useHeaderState, useOverDark } from "../hooks/useHeaderState.js";
 import Logo from "./Logo.jsx";
@@ -6,6 +8,7 @@ import NavList from "./NavList.jsx";
 import Button from "./Button.jsx";
 
 const ids = site.nav.map((n) => n.id);
+const icons = { x: FaXTwitter, linkedin: FaLinkedinIn, telegram: FaTelegram, email: FiMail, phone: FiPhone, whatsapp: FaWhatsapp };
 
 function Header() {
   const { scrolled } = useHeaderState();
@@ -94,6 +97,21 @@ function Header() {
           <Button className="btn--block" href={site.cta.href} onClick={close}>
             {site.cta.label}
           </Button>
+          <div className="menu__socials">
+            <p>Connect</p>
+            <ul aria-label="Social links">
+              {site.hero.socials.map((s) => {
+                const Icon = icons[s.icon];
+                return (
+                  <li key={s.icon}>
+                    <a href={s.href} aria-label={s.label} title={s.label} {...(s.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}>
+                      <Icon aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
           </div>
         </div>
       </header>
