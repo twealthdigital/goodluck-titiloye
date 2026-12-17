@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { site } from "../data/site.js";
+import Lightbox from "./Lightbox.jsx";
 
 // Touch uses native swiping with scroll snap. This adds mouse dragging, arrows and the counter.
 function useCarousel() {
@@ -8,20 +9,28 @@ function useCarousel() {
 
   useEffect(() => {
     const el = ref.current;
-    let x = null, left = 0;
+    let x = null, left = 0, moved = false;
     const down = (e) => {
       if (e.pointerType !== "mouse" || e.button !== 0) return;
       x = e.clientX;
+      moved = false;
       left = el.scrollLeft;
       el.classList.add("is-dragging");
       e.preventDefault();
     };
     const move = (e) => {
-      if (x !== null) el.scrollLeft = left - (e.clientX - x);
+      if (x === null) return;
+      if (Math.abs(e.clientX - x) > 6) moved = true;
+      el.scrollLeft = left - (e.clientX - x);
     };
     const up = () => {
       x = null;
       el.classList.remove("is-dragging");
+    };
+    // a drag that ends on an image should not open it
+    const click = (e) => {
+      if (moved && e.detail > 0) e.stopPropagation();
+      moved = false;
     };
     const scroll = () => {
       const max = el.scrollWidth - el.clientWidth;
@@ -30,12 +39,14 @@ function useCarousel() {
       setIndex(max > 0 && el.scrollLeft >= max - 4 ? last : Math.min(last, Math.round(el.scrollLeft / step)));
     };
     el.addEventListener("pointerdown", down);
+    el.addEventListener("click", click, true);
     el.addEventListener("scroll", scroll, { passive: true });
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", up);
     return () => {
       el.removeEventListener("pointerdown", down);
+      el.removeEventListener("click", click, true);
       el.removeEventListener("scroll", scroll);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
@@ -51,9 +62,10 @@ function useCarousel() {
   return { ref, index, go };
 }
 
-function ImageSlot({ image, company }) {
+function ImageSlot({ image, company, onOpen }) {
   return (
     <figure className="slot">
+      {image.src && <button type="button" className="slot__open" onClick={onOpen} aria-label={`View ${image.label}`} />}
       {image.src && image.kind === "logo" ? (
         <div className="slot__frame slot__frame--logo">
           <img src={image.src} alt={`${company}: ${image.label}`} loading="lazy" />
@@ -78,6 +90,8 @@ function ImageSlot({ image, company }) {
 export default function Experience() {
   const { heading, accent, text, roles } = site.experience;
   const { ref, index, go } = useCarousel();
+  const [viewing, setViewing] = useState(null);
+  const gallery = roles.flatMap((r) => r.images.filter((img) => img.src).map((img) => ({ ...img, company: r.company })));
   return (
     <section id="experience" className="experience" aria-labelledby="experience-heading">
       <div className="experience__inner">
@@ -102,7 +116,7 @@ export default function Experience() {
                   </ul>
                 )}
                 <div className="role__images">
-                  {r.images.filter((img) => img.src).map((img) => <ImageSlot key={img.label} image={img} company={r.company} />)}
+                  {r.images.filter((img) => img.src).map((img) => <ImageSlot key={img.label} image={img} company={r.company} onOpen={() => setViewing(gallery.findIndex((g) => g.company === r.company && g.label === img.label))} />)}
                 </div>
               </div>
             </li>
@@ -115,6 +129,7 @@ export default function Experience() {
           <button type="button" onClick={() => go(1)} aria-label="Next experience">→</button>
         </div>
       </div>
+      <Lightbox items={gallery} index={viewing} onChange={setViewing} onClose={() => setViewing(null)} />
     </section>
   );
 }
