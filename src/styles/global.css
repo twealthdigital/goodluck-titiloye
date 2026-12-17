@@ -578,21 +578,36 @@ button { font: inherit; color: inherit; }
 }
 .venture__link:hover { border-color: var(--orange); color: var(--orange); }
 .venture__stages { display: grid; gap: 12px; align-content: center; }
-.venture__stages li { padding: 20px 22px; border: 1px solid var(--line-on-dark); border-radius: 22px; background: #121113; }
+.venture__stages li { padding: 20px 22px; border-radius: 22px; background: #2b2b2e; }
 .venture__stages p { margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.4; }
 @media (min-width: 900px) { .venture { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: 56px; } }
 .venture__stages small { display: block; margin-top: 4px; font-size: 0.92rem; line-height: 1.45; font-weight: 400; color: var(--muted-on-dark); }
 .venture__flowwrap { grid-column: 1 / -1; display: grid; gap: 14px; }
 .venture__label { margin: 0; color: var(--orange); font-size: 0.85rem; font-weight: 700; }
 .venture__main .venture__label { margin-top: 10px; }
-.venture__caps { display: grid; gap: 14px; align-content: start; }
+.venture__caps { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.venture__dots { display: none; }
+/* Phones and tablets: the capability cards become a swipe carousel that bleeds to the panel edges */
+@media (max-width: 899px) {
+  .venture__stages {
+    --edge: clamp(24px, 5vw, 64px);
+    display: flex; gap: 12px; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); scroll-padding-inline: var(--edge);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab;
+    -webkit-overflow-scrolling: touch;
+  }
+  .venture__stages::-webkit-scrollbar { display: none; }
+  .venture__stages li { flex: 0 0 min(82%, 340px); scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; }
+  .venture__dots { display: flex; justify-content: center; gap: 8px; }
+  .venture__dots span { width: 8px; height: 8px; border-radius: 50%; background: #3a3a3e; transition: background-color 0.25s, width 0.25s; }
+  .venture__dots span.is-on { width: 22px; border-radius: 999px; background: var(--orange); }
+}
 .venture__flow { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .venture__flow li {
-  position: relative; padding: 16px 18px; border: 1px solid var(--line-on-dark); border-radius: 18px; background: #121113;
+  position: relative; padding: 16px 18px; border-radius: 18px; background: var(--bg); color: var(--ink);
   font-size: 1rem; font-weight: 600; line-height: 1.3; text-align: center;
 }
 .venture__flow li:not(:last-child)::after { content: "↓"; position: absolute; left: 50%; bottom: -22px; width: 22px; margin-left: -11px; text-align: center; color: var(--orange); font-weight: 700; }
-.venture__flow li:last-child { border-color: var(--orange); }
+.venture__flow li:last-child { box-shadow: 0 0 0 2px var(--orange); }
 @media (min-width: 900px) {
   .venture__flow { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
   .venture__flow li { display: grid; place-items: center; min-height: 84px; }
