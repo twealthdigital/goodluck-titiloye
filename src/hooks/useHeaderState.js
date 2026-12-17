@@ -63,42 +63,69 @@ function darkUnder(x, y) {
   return false;
 }
 
+const DARK_SECTIONS = "#about, [data-surface='dark']";
+const CHECK_EVERY = 90; // ms: the colour flip doesn't need to run on every scroll frame
+
+// One scroll/resize listener and one timer shared by every useOverDark() user (logo + header bar),
+// so the layout reads and hit tests run once per tick instead of once per hook per frame.
+const watchers = new Set();
+let ticking = false, lastRun = 0, timer = 0, sections = null;
+
+const runAll = () => {
+  ticking = false;
+  lastRun = performance.now();
+  sections ??= [...document.querySelectorAll(DARK_SECTIONS)];
+  const rects = sections.map((s) => s.getBoundingClientRect());
+  for (const w of watchers) w(rects);
+};
+const schedule = () => {
+  if (ticking) return;
+  ticking = true;
+  const wait = Math.max(0, CHECK_EVERY - (performance.now() - lastRun));
+  timer = wait ? setTimeout(() => requestAnimationFrame(runAll), wait) : requestAnimationFrame(runAll);
+};
+const onResize = () => { sections = null; schedule(); };
+const subscribe = (fn) => {
+  if (!watchers.size) {
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", onResize);
+  }
+  watchers.add(fn);
+  return () => {
+    watchers.delete(fn);
+    if (!watchers.size) {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", onResize);
+      clearTimeout(timer);
+      ticking = false;
+      sections = null;
+    }
+  };
+};
+
 /**
  * True while the element (e.g. the logo) sits over a dark background:
  * the #about section, anything marked data-surface="dark", or any element
  * (a black button, a dark card) whose solid background is dark.
  */
-export function useOverDark(ref, selector = "#about, [data-surface='dark']") {
+export function useOverDark(ref) {
   const [onDark, setOnDark] = useState(false);
 
   useEffect(() => {
-    let raf = 0;
-    const check = () => {
-      raf = 0;
+    const check = (rects) => {
       const el = ref.current;
       if (!el) return;
       const r = el.getBoundingClientRect();
       const y = r.top + r.height / 2;
-      const inDarkSection = [...document.querySelectorAll(selector)].some((s) => {
-        const b = s.getBoundingClientRect();
-        return y >= b.top && y <= b.bottom;
-      });
+      const inDarkSection = rects.some((b) => y >= b.top && y <= b.bottom);
       // a few points across the element, so a dark button under part of it still counts
-      const dark =
-        inDarkSection ||
-        [0.2, 0.5, 0.8].some((f) => darkUnder(r.left + r.width * f, y));
-      setOnDark(dark);
+      setOnDark(inDarkSection || [0.2, 0.5, 0.8].some((f) => darkUnder(r.left + r.width * f, y)));
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
-    check();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [ref, selector]);
+    const unsub = subscribe(check);
+    sections ??= [...document.querySelectorAll(DARK_SECTIONS)];
+    check(sections.map((s) => s.getBoundingClientRect()));
+    return unsub;
+  }, [ref]);
 
   return onDark;
 }

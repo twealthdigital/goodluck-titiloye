@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 // Counts from 0 to value once, starting when the number is actually on screen.
+// The number is written straight into the DOM, so nothing re-renders during the count.
 export default function CountUp({ value, duration = 2200 }) {
-  const [n, setN] = useState(0);
   const ref = useRef(null);
 
   useEffect(() => {
@@ -10,7 +10,7 @@ export default function CountUp({ value, duration = 2200 }) {
     const tick = (t) => {
       start ??= t;
       const p = Math.min((t - start) / duration, 1);
-      setN(Math.round(value * (1 - (1 - p) ** 2)));
+      ref.current.textContent = Math.round(value * (1 - (1 - p) ** 2)).toLocaleString("en-GB");
       if (p < 1) frame = requestAnimationFrame(tick);
     };
     const seen = new IntersectionObserver(([entry]) => {
@@ -28,5 +28,5 @@ export default function CountUp({ value, duration = 2200 }) {
     };
   }, [value, duration]);
 
-  return <span ref={ref} className="count">{n.toLocaleString("en-GB")}</span>;
+  return <span ref={ref} className="count">0</span>;
 }

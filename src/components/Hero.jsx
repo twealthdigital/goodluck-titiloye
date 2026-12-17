@@ -17,16 +17,23 @@ export default function Hero() {
       </div>
 
       <div className="hero__media">
-        <img
-          src="/images/portrait-800.webp"
-          srcset="/images/portrait-480.webp 480w, /images/portrait-800.webp 800w, /images/portrait.webp 1280w"
-          sizes="(min-width: 900px) 52vw, 100vw"
-          alt={`Portrait of ${site.name}`}
-          width="1280"
-          height="1229"
-          fetchpriority="high"
-          decoding="async"
-        />
+        <picture>
+          <source
+            type="image/avif"
+            srcset="/images/portrait-480.avif 480w, /images/portrait-800.avif 800w, /images/portrait.avif 1280w"
+            sizes="(min-width: 900px) 52vw, 100vw"
+          />
+          <img
+            src="/images/portrait-800.webp"
+            srcset="/images/portrait-480.webp 480w, /images/portrait-800.webp 800w, /images/portrait.webp 1280w"
+            sizes="(min-width: 900px) 52vw, 100vw"
+            alt={`Portrait of ${site.name}`}
+            width="1280"
+            height="1229"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
         <dl className="hero__float">
           {stats.slice(0, 3).map((s) => (
             <div key={s.label}>

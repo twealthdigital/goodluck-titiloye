@@ -277,6 +277,7 @@ button { font: inherit; color: inherit; }
 .hero h1 span { display: block; }
 .hero__title p { margin: 16px 0 0; font-size: clamp(1.2rem, 2vw, 1.75rem); line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; }
 .hero__media { grid-area: media; position: relative; justify-self: stretch; }
+.hero__media picture { display: contents; }
 .hero__media img { display: block; width: 100%; height: auto; }
 .hero__glass {
   position: absolute; right: 0; bottom: 16px; width: min(320px, 86%);
