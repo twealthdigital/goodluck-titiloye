@@ -296,6 +296,8 @@ button { font: inherit; color: inherit; }
 .hero__view:hover, .hero__view:focus-visible { color: var(--orange); }
 .hero__about { grid-area: about; max-width: 44ch; }
 .hero__about p { margin: 0; font-size: 1.15rem; line-height: 1.6; }
+/* phones and tablets: the intro line lives in the About section instead */
+@media (max-width: 899px) { .hero__about { display: none; } }
 .hero__actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: 12px; }
 .hero__actions .btn { min-width: 200px; }
 .hero__actions .btn { min-height: 54px; padding-inline: 30px; }
@@ -339,6 +341,7 @@ button { font: inherit; color: inherit; }
 .about__body p { margin: 0; max-width: 46ch; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.5; }
 .about__body .btn { min-height: 54px; padding-inline: 30px; }
 .about__path { display: none; }
+.about__accent { color: var(--orange); font-weight: 700; white-space: nowrap; }
 .about__focus { border-top: 2px solid var(--cream); }
 .about__focus li { padding: 24px 0; border-bottom: 1px solid rgba(244, 241, 236, 0.2); }
 .about__focus h3 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; letter-spacing: -0.035em; }
@@ -497,7 +500,7 @@ button { font: inherit; color: inherit; }
 
 .role__images { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 30px; }
 .slot { margin: 0; }
-.slot__frame { display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; object-fit: cover; object-position: top; }
+.slot__frame { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 22px; object-fit: cover; object-position: top; }
 .slot__frame--logo { display: grid; place-items: center; background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(0, 0, 0, 0.12); }
 .slot__frame--logo img { width: 56%; height: auto; border-radius: 22%; }
 .slot__frame--empty {

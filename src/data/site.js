@@ -31,7 +31,7 @@ export const site = {
     // Taken from his resume (Orboltlabs comes from the hero).
     heading: "I grow Web3 projects.",
     accent: "Partners, people, users.",
-    text: "I’m Goodluck, working in business development, content and community. I do business development at Pard Wallet, manage outreach at CryptoAuto and represent Arbitrum as an ambassador. I’m also building Orboltlabs.",
+    text: "I’m Goodluck, working in business development, content and community. I build *Web3 ventures* and grow them through partnerships and *go-to-market* strategy. I do business development at Pard Wallet, manage outreach at CryptoAuto and represent Arbitrum as an ambassador. I’m also building Orboltlabs.",
     focus: [
       { title: "Partnerships", text: "Deals with blockchain projects, DAOs and DeFi protocols, including token integrations." },
       { title: "Community and content", text: "Articles, X threads and conversations that get people involved and keep them around." },
