@@ -764,9 +764,3 @@ html:has(.lightbox[open]) { overflow: hidden; }
 
 /* Menu swipe: the browser keeps vertical scrolling, we handle horizontal */
 .menu, .menu__body, .menu__body * { touch-action: pan-y; }
-
-/* Header shadow only appears once the page is scrolled */
-@media (max-width: 1099px) {
-  .header::before { transition: opacity 0.3s, background-color 0.25s, box-shadow 0.3s; }
-  .header:not(.is-scrolled)::before { box-shadow: none; }
-}
