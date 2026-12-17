@@ -48,7 +48,7 @@ export const site = {
         id: "pard-wallet",
         company: "Pard Wallet",
         role: "Business Development",
-        period: "July 2025 – Present",
+        period: "July 2025",
         bold: true,
         summary: "I own partnerships and ecosystem growth for Pard Wallet, turning relationships with other Web3 teams into real reach for the product.",
         points: [
@@ -65,7 +65,7 @@ export const site = {
         id: "arbitrum",
         company: "Arbitrum",
         role: "Ambassador",
-        period: "July 2025 – Present",
+        period: "July 2025",
         summary: "I explain Arbitrum’s Layer 2 scaling to the people who build on it and use it, in plain language and from their point of view.",
         points: [
           "Create and share educational content that promotes Arbitrum’s scaling solutions and amplifies ecosystem updates.",
@@ -81,7 +81,7 @@ export const site = {
         id: "zivoe",
         company: "Zivoe",
         role: "Ambassador",
-        period: "June 2025 – Present",
+        period: "June 2025",
         summary: "I put Zivoe’s DeFi solutions in front of crypto-native users, institutions and DeFi participants worldwide.",
         points: [
           "Write articles and X threads that show what Zivoe’s DeFi solutions do and why they matter.",
@@ -97,7 +97,7 @@ export const site = {
         id: "quranium",
         company: "Quranium",
         role: "Ambassador",
-        period: "June 2025 – Present",
+        period: "June 2025",
         summary: "I help Quranium’s mission land with the Web3 community, working closely with the core team so the message stays consistent.",
         points: [
           "Produce tailored content that explains Quranium’s mission and value within the Web3 ecosystem.",
@@ -113,7 +113,7 @@ export const site = {
         id: "skytrade",
         company: "SkyTrade",
         role: "Ambassador",
-        period: "June 2025 – Present",
+        period: "June 2025",
         summary: "I tell SkyTrade’s story and bring people into its community, from first-time users to long-standing traders.",
         points: [
           "Produce engaging content that drives visibility and shows SkyTrade’s vision.",
