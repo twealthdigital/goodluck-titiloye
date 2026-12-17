@@ -17,6 +17,25 @@ function loadX() {
   return xScript;
 }
 
+// Gets X ready in the background so the posts are usually already there when you scroll to them:
+// open the connections it needs, then download its script. It starts on the visitor's first
+// scroll or tap (they are heading down the page), or a few seconds after load if they just sit.
+// None of this runs during the first paint, so it never slows the top of the page.
+let warmed = false, markWarm;
+const warmReady = new Promise((r) => { markWarm = r; });
+function warm() {
+  if (warmed) return;
+  warmed = true;
+  markWarm();
+  for (const href of ["https://platform.twitter.com", "https://syndication.twitter.com", "https://pbs.twimg.com"]) {
+    const l = document.createElement("link");
+    l.rel = "preconnect";
+    l.href = href;
+    document.head.appendChild(l);
+  }
+  loadX().catch(() => {});
+}
+
 function parse(url) {
   const m = url.match(/x\.com\/([^/]+)\/status\/(\d+)/);
   return { handle: m?.[1] ?? "", id: m?.[2] ?? "" };
@@ -30,18 +49,19 @@ function Post({ url, label, date }) {
   const box = useRef(null);
   const [live, setLive] = useState(false);
 
-  // X's script is heavy, so it only loads once this post is close to the screen
+  // Posts are built a few screens early (the swap from card to post happens off screen)
   useEffect(() => {
     let cancelled = false;
     const el = box.current;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      loadX()
+      warmReady
+        .then(loadX)
         .then((twttr) => cancelled ? null : twttr.widgets.createTweet(id, el.appendChild(document.createElement("div")), { theme: "dark", conversation: "none", dnt: true, align: "center" }))
         .then((node) => { if (!cancelled && node) setLive(true); })
         .catch(() => {});
-    }, { rootMargin: "600px 0px" });
+    }, { rootMargin: "2500px 0px" });
     io.observe(wrap.current);
     return () => { cancelled = true; io.disconnect(); if (el) el.innerHTML = ""; };
   }, [id]);
@@ -63,6 +83,15 @@ function Post({ url, label, date }) {
 
 export default function Writing() {
   const { heading, accent, text, posts } = site.writing;
+
+  useEffect(() => {
+    const events = ["scroll", "pointerdown", "touchstart", "keydown"];
+    const start = () => { events.forEach((e) => window.removeEventListener(e, start)); clearTimeout(t); warm(); };
+    events.forEach((e) => window.addEventListener(e, start, { passive: true, once: true }));
+    const t = setTimeout(start, 5000);
+    return () => { events.forEach((e) => window.removeEventListener(e, start)); clearTimeout(t); };
+  }, []);
+
   return (
     <section id="posts" className="writing" aria-labelledby="writing-heading">
       <div className="writing__inner">
